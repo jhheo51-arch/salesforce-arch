@@ -1,8 +1,8 @@
-# Salesforce CRM에서 잘못된 통과를 막는 운영 검증
+# Salesforce CRM 운영 검증 | CRM Operations Validation
 
-**견적은 3판인데 발송할 이메일은 2판이라면?** 화면의 통과 표시를 믿고 발송하지 않도록, Salesforce 서버가 최신 데이터를 다시 검사하고 보류 근거를 남기게 만들었습니다. 같은 원칙을 시승 명단과 해외법인 규칙 변경에도 적용했습니다.
+**화면의 과거 ‘통과’ 상태만으로 CRM 변경을 확정하지 않습니다.** Salesforce 서버가 최신 데이터를 다시 확인하고, 보류 사유·수정 후 재검사·최초 판정 이력을 남기는 CRM 운영 검증 포트폴리오입니다.
 
-**[3가지 화면 직접 체험](https://jhheo51-arch.github.io/togo-hyundai-autoever/)**　|　**[시승 대조 대표 사례](salesforce/시승_대표사례_20261208_v1.md)**　|　**[실제 Salesforce 시연 캡처 10장](https://jhheo51-arch.github.io/togo-hyundai-autoever/salesforce-demo-20261208-v1/)**
+**[3가지 화면 직접 체험](https://jhheo51-arch.github.io/salesforce-crm-ops-validation/)**　|　**[시승 대조 대표 사례](salesforce/시승_대표사례_20261208_v1.md)**　|　**[실제 Salesforce 시연 캡처 10장](https://jhheo51-arch.github.io/salesforce-crm-ops-validation/salesforce-demo-20261208-v1/)**
 
 > 공개 체험은 가상 데이터로 동작하며 Salesforce에 접속하지 않습니다. 시연 캡처는 Developer Edition에서 실행한 정지 이미지입니다. 체험과 캡처는 로그인 없이 열립니다.
 
@@ -10,9 +10,9 @@
 
 | 아이템 | 잘못 통과할 뻔한 상황과 조치 | 체험 / 구현 근거 |
 |---|---|---|
-| **1. MC 발송 사전 검증** | 이메일에 2판 옵션이 남았습니다. 번호만 3판으로 고쳐도 보류하고, 본문을 다시 만든 뒤 재검사합니다. | [화면](https://jhheo51-arch.github.io/togo-hyundai-autoever/mc-review-20261208-v1/) / [서버 검증](salesforce/MC_README.md) |
-| **2. 시승 안내 명단 대조** | 이전 예약이 CRM에 남아 있습니다. 중복 수신을 걸러내고 현재 예약만 확정합니다. | [화면](https://jhheo51-arch.github.io/togo-hyundai-autoever/test-drive-review/) / [수신 검증](salesforce/TD_INBOUND.md) |
-| **3. 법인별 변경 영향 검사** | 일본 규칙 변경이 인도네시아 일정까지 바꿉니다. 영향을 보류하고 규칙 수정 후 재검사합니다. | [화면](https://jhheo51-arch.github.io/togo-hyundai-autoever/change-impact-review/) / [서버 검증](salesforce/CI_README.md) |
+| **1. MC 발송 사전 검증** | 이메일에 2판 옵션이 남았습니다. 번호만 3판으로 고쳐도 보류하고, 본문을 다시 만든 뒤 재검사합니다. | [화면](https://jhheo51-arch.github.io/salesforce-crm-ops-validation/mc-review-20261208-v1/) / [서버 검증](salesforce/MC_README.md) |
+| **2. 시승 안내 명단 대조** | 이전 예약이 CRM에 남아 있습니다. 중복 수신을 걸러내고 현재 예약만 확정합니다. | [화면](https://jhheo51-arch.github.io/salesforce-crm-ops-validation/test-drive-review/) / [수신 검증](salesforce/TD_INBOUND.md) |
+| **3. 법인별 변경 영향 검사** | 일본 규칙 변경이 인도네시아 일정까지 바꿉니다. 영향을 보류하고 규칙 수정 후 재검사합니다. | [화면](https://jhheo51-arch.github.io/salesforce-crm-ops-validation/change-impact-review/) / [서버 검증](salesforce/CI_README.md) |
 
 세 화면은 **보류 사유, 다음 조치, 재검사 결과와 최초 보류 이력**을 보여줍니다. 입력이 바뀌면 이전 통과 상태는 서버에서 다시 유효성을 확인합니다.
 
@@ -49,7 +49,7 @@ Visualforce를 택한 이유는 공개 미리보기와 비슷한 화면 구조�
 
 ## 결과 검토와 사용 제한
 
-2026-12-08 Developer Edition에서 세 아이템의 보류, 수정, 서버 재검사와 최초 이력 보존을 확인했습니다. 로그인 없는 [시연 갤러리](https://jhheo51-arch.github.io/togo-hyundai-autoever/salesforce-demo-20261208-v1/)에서 캡처 10장을 열 수 있습니다. 이는 **실습 흐름의 동작 확인**이며 실제 운영자 사용성이나 회사 업무 효과를 검증한 결과는 아닙니다.
+2026-12-08 Developer Edition에서 세 아이템의 보류, 수정, 서버 재검사와 최초 이력 보존을 확인했습니다. 로그인 없는 [시연 갤러리](https://jhheo51-arch.github.io/salesforce-crm-ops-validation/salesforce-demo-20261208-v1/)에서 캡처 10장을 열 수 있습니다. 이는 **실습 흐름의 동작 확인**이며 실제 운영자 사용성이나 회사 업무 효과를 검증한 결과는 아닙니다.
 
 2번의 새 가상 작업에서는 확정 후 비활성 표준 Campaign 1건에 검토 완료 Contact 2명을 연결했고, 같은 확정을 다시 요청해도 CampaignMember 2건과 확정 이력 1건을 유지했습니다. Apex 자동 검사 34개가 통과했습니다. [시승 대표 사례](salesforce/시승_대표사례_20261208_v1.md)의 기존 캡처는 표준 Campaign 연결을 추가하기 전 장면이며, 새 연결은 [서버 검증 문서](salesforce/TD_INBOUND.md)에 구분해 기록했습니다.
 
