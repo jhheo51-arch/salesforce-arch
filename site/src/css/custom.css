@@ -1,0 +1,37 @@
+:root {
+  --jh-navy: #08264f;
+  --jh-navy-deep: #061d3d;
+  --jh-blue: #315078;
+  --jh-ivory: #f4e9d2;
+  --ifm-color-primary: #23436d;
+  --ifm-color-primary-dark: #203d62;
+  --ifm-color-primary-darker: #1e395c;
+  --ifm-color-primary-darkest: #192f4b;
+  --ifm-color-primary-light: #294c7a;
+  --ifm-color-primary-lighter: #2c5080;
+  --ifm-color-primary-lightest: #365f92;
+  --ifm-background-color: #fffdf8;
+  --ifm-navbar-background-color: #fffdf8;
+  --ifm-footer-background-color: var(--jh-navy-deep);
+  --ifm-font-color-base: #182638;
+  --ifm-heading-color: var(--jh-navy);
+  --ifm-link-color: #23436d;
+  --ifm-link-hover-color: #08264f;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(8, 38, 79, 0.08);
+}
+html { scroll-behavior: smooth; }
+body { letter-spacing: -0.01em; }
+.navbar { box-shadow: 0 1px 0 rgba(8, 38, 79, 0.08); }
+.navbar__title { color: var(--jh-navy); letter-spacing: -0.025em; }
+.navbar__logo { height: 2.25rem; width: 2.25rem; }
+.footer { color: var(--jh-ivory); }
+.footer a { color: #fff8e9; }
+.footer__title { color: var(--jh-ivory); }
+.markdown h1, .markdown h2, .markdown h3 { letter-spacing: -0.025em; }
+.theme-doc-sidebar-container { border-right-color: rgba(8, 38, 79, 0.1); }
+.theme-doc-toc-desktop { border-left-color: rgba(8, 38, 79, 0.1); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
