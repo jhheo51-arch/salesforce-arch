@@ -64,3 +64,8 @@ Visualforce를 택한 이유는 공개 미리보기와 비슷한 화면 구조�
 로컬 공개 미리보기는 저장소 루트에서 `python -m http.server 8766 --bind 127.0.0.1`을 실행한 뒤 `http://127.0.0.1:8766/`에서 엽니다. 판정 검사는 `node --test mc-review-20261208-v1/validation.test.cjs mc-review-20261208-v1/expiry.test.cjs shared/reservation.test.cjs`로 실행합니다. Salesforce 연결판의 설치와 검증 절차는 [1번](salesforce/MC_README.md), [2번](salesforce/TD_INBOUND.md), [3번](salesforce/CI_README.md)에 있습니다.
 
 추가 실습인 [데이터 복구 검수](data-recovery-review/README.md)는 Salesforce와 연결하지 않았습니다. [SQL 학습실](crm-sql-lab/learning-room/README.md)은 별도 학습 자료입니다. 최신 PRD와 이전 판의 구분은 [기획 문서 안내](planning/README.md)에 있습니다. 기획부터 구현까지의 이전 상세 기록은 [보관 문서](archive/README_상세기록_20261208_v1.md)에 남겼습니다.
+
+
+## 개인 Salesforce 지식 사이트
+
+[Jaehyeok Heo | Salesforce CRM & Platform](https://jhheo51-arch.github.io/salesforce-arch/)는 이 저장소의 `site/` 폴더에서 관리합니다. 사이트는 자격 이력, Salesforce 주제별 학습 문서, 개인 프로젝트를 한곳에서 보여줍니다. [사이트 개발 안내](site/README.md)에서 로컬 실행과 게시 구성을 확인할 수 있습니다.
