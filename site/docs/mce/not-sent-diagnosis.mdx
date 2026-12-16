@@ -1,0 +1,100 @@
+---
+title: SFMC 미발송 진단 절차
+description: 발송 대상 수와 실제 발송 수가 다를 때 JobID와 Not Sent Tracking Extract를 기준으로 원인을 찾고 안전한 후속 조치를 정리합니다.
+sidebar_position: 2
+---
+
+# SFMC 미발송 진단 절차
+
+발송 대상 Data Extension의 레코드 수와 실제 발송 수가 다를 때, 그 차이를 곧바로 시스템 오류로 단정하지 않습니다. 전송 대상 선정 이후에도 구독 상태, 제외 조건, 주소 검증, Subscriber 관계 설정 등이 발송 결과에 영향을 줄 수 있습니다.
+
+이 문서는 **특정 발송 건에서 누가 전송되지 않았고, 기록된 사유가 무엇인지 확인하는 운영 절차**를 정리합니다. 실제 SFMC 계정에서 실행한 작업이 아니라, Salesforce Help와 가상 데이터 사례를 바탕으로 만든 학습 문서입니다.
+
+## 먼저 분리할 질문
+
+- 대상 Data Extension에 몇 명이 있었나?
+- 어떤 JobID의 발송을 확인하고 있나?
+- 해당 발송에서 전송되지 않은 Subscriber와 사유는 무엇인가?
+- 기록된 사유는 유지해야 할 정책 제외인가, 원인을 고쳐야 할 데이터·설정 오류인가?
+- 수정 후 재발송이 허용되는가? 중복 발송이나 동의 위반 위험은 없는가?
+
+수신거부나 Held 상태로 제외된 Subscriber는 단순한 숫자 차이가 아닙니다. 제외를 풀어 재발송하는 것이 적절한지 확인하기 전에, 동의와 운영 정책을 우선해야 합니다.
+
+## 진단 흐름
+
+### 1. 발송 건을 고정한다
+
+Email Studio Tracking에서 확인할 이메일 발송 건과 JobID를 기록합니다. 발송 방식, 발송 시각, 대상 Data Extension, 예상 대상 수, 수신자 관계 설정도 함께 적습니다.
+
+JobID는 한 번의 발송 인스턴스를 식별하는 기준입니다. 다른 발송의 추출 파일이나 동일 캠페인의 별도 JobID를 섞어 비교하지 않습니다. Salesforce는 각 발송 인스턴스에 JobID를 부여하고 이를 Tracking 데이터와 연결한다고 안내합니다. [Salesforce: Troubleshooting Marketing Cloud Engagement Email Sends](https://help.salesforce.com/s/articleView?id=000389518&language=en_US&type=1)
+
+### 2. Not Sent Tracking Extract를 생성한다
+
+Automation Studio에서 Data Extract Activity를 만들고 Tracking Extract 유형과 Extract Not Sent 옵션을 선택합니다. 추출을 실행한 뒤 Safehouse에서 파일을 가져와 `NotSent.csv`의 `SubscriberKey`와 `Reason`을 확인합니다.
+
+Salesforce 지원 문서는 Tracking Extract에서 Extract Not Sent를 선택하고, 파일을 내보낸 뒤 SubscriberKey와 Reason을 검토하는 방법을 안내합니다. [Salesforce: Check Why an Email Was Not Sent](https://help.salesforce.com/s/articleView?id=000392619&language=en_US&type=1)
+
+### 3. 사유를 조치 유형으로 분류한다
+
+| 분류 | 예시 사유 | 기본 판단 |
+|---|---|---|
+| 동의·구독 보호 | Unsubscribed, Account Level Opt Out | 제외를 유지하고 재발송하지 않음 |
+| 배달 가능성·주소 검증 | Held, List Detective Exclusion | 주소·구독 상태와 운영 정책 확인 |
+| 명시적 제외 규칙 | Excluded, suppression/exclusion match | 어떤 목록·스크립트가 적용됐는지 확인하고 규칙을 유지할지 판단 |
+| 데이터·설정 점검 | Subscriber 관계 불일치, 대상 변경 | Send Relationship과 발송 시점의 대상 데이터를 확인 |
+| 삭제 처리 | Subscriber Deleted | Contact Delete 상태와 재처리 가능 여부를 확인 |
+
+Reason 값은 원인을 찾기 위한 단서입니다. 모든 사유가 데이터를 고친 뒤 다시 보낼 수 있다는 뜻은 아닙니다. Salesforce는 비활성 구독 상태, Suppression/Exclusion, List Detective, Contact Delete, Sendable Data Extension 설정을 주요 점검 항목으로 안내합니다. [Salesforce: Troubleshooting Email Sends](https://help.salesforce.com/s/articleView?id=000389518&language=en_US&type=1)
+
+### 4. 같은 발송 기준으로 수량을 대조한다
+
+가상 데이터에서 데이터를 별도 Data Extension으로 가져와 비교한다고 가정하면, 대조 기준은 **JobID와 SubscriberKey**입니다. 실제 쿼리를 만들 때는 조직의 필드명과 키 관계를 확인하고, 개인 식별 정보를 결과에 불필요하게 포함하지 않습니다.
+
+```sql
+/* Illustrative pattern only; replace Data Extension and field names
+   after validating the actual send relationship. */
+SELECT
+    a.SubscriberKey,
+    n.Reason
+FROM [CampaignAudience] AS a
+LEFT JOIN [NotSentExtract] AS n
+    ON n.SubscriberKey = a.SubscriberKey
+   AND n.SendID = 'JOB_ID_TO_REVIEW'
+WHERE n.SubscriberKey IS NOT NULL
+```
+
+이 예시는 데이터 구조를 설명하는 패턴일 뿐, 실제 계정에서 실행한 쿼리나 검증 결과가 아닙니다. SubscriberKey가 발송 Data Extension의 Send Relationship과 같은 기준인지 먼저 확인해야 합니다.
+
+### 5. 후속 조치를 검수한다
+
+- **동의나 구독 보호에 해당하는 사유:** 제외 상태를 유지합니다.
+- **주소나 데이터 품질 문제:** 원본과 발송 대상을 대조하고, 수정 권한과 출처를 확인합니다.
+- **제외 규칙 관련 사유:** 적용된 Suppression List, Exclusion List, Auto-Suppression List 또는 제외 스크립트를 확인합니다. 목록 종류와 적용 방식은 서로 다르므로 하나의 설정처럼 취급하지 않습니다. [Salesforce: Auto Suppression, Suppression, and Exclusion Lists](https://help.salesforce.com/s/articleView?id=000389759&language=en_US&type=1)
+- **예약 이후 대상이 달라졌을 가능성:** 예약 시점과 실행 시점의 Data Extension, Import, Automation 변경을 대조합니다.
+- **재발송:** 수신 동의, 중복 발송 가능성, Journey 진입 상태, 승인 절차를 확인한 뒤 별도 검수합니다.
+
+Salesforce는 Suppression List와 Exclusion List가 설정 위치와 식별 기준에서 차이가 있다고 설명합니다. 특정 전송 건의 설명을 위해 제외 규칙을 임의로 해제하지 않습니다.
+
+## 확인 기록 템플릿
+
+| 항목 | 기록 |
+|---|---|
+| 발송 식별자 | JobID |
+| 대상 | Data Extension 및 발송 방식 |
+| 예상 대상 수 | 발송 직전 기준과 출처 |
+| 실제 전송 수 | 해당 JobID의 Tracking 수치 |
+| 미발송 수 | NotSent Extract 레코드 수 |
+| 주요 Reason | 사유별 건수와 확인 필요 항목 |
+| 조치 | 유지 / 데이터 점검 / 설정 점검 / 추가 검토 |
+| 검증 수준 | 실제 계정 / 개발 환경 / 가상 데이터 / 문서 기반 |
+
+## 이 사례의 검증 범위
+
+기존 공개 실습에서는 가상 CSV 8행 중 같은 발송에 속한 7행을 사유별로 분류했습니다. 실제 SFMC 계정의 Tracking Extract 생성·다운로드·발송은 수행하지 않았습니다. 따라서 이 문서는 운영 절차 설계와 가상 데이터 분류 사례이지, 실제 캠페인 결과나 계정 구현 근거가 아닙니다. [기존 SFMC 자료](https://github.com/jhheo51-arch/jhheo51-arch/tree/main/portfolio/salesforce-mc-crm)
+
+## 참고 자료
+
+- [Salesforce: Check Why an Email Was Not Sent and Verify Subscriber Status](https://help.salesforce.com/s/articleView?id=000392619&language=en_US&type=1)
+- [Salesforce: Troubleshooting Marketing Cloud Engagement Email Sends](https://help.salesforce.com/s/articleView?id=000389518&language=en_US&type=1)
+- [Salesforce: Auto Suppression, Suppression, and Exclusion Lists](https://help.salesforce.com/s/articleView?id=000389759&language=en_US&type=1)
+- [Salesforce: Troubleshooting Triggered Send and Journey Builder Not Sent](https://help.salesforce.com/s/articleView?id=000389503&language=en_US&type=1)
