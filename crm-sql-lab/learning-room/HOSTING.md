@@ -1,39 +1,31 @@
-# 학습실 배포와 유지 방법
+# 학습실 호스팅과 유지
 
-## 문제 정의
+## 기본 공개 주소
 
-Codex와 ChatGPT 구독 상태에 학습 접근을 의존하지 않도록 GitHub 저장소와 GitHub Pages를 기본 배포 경로로 사용합니다. 기존 Sites는 이전 배포본으로 남깁니다.
+[Salesforce Arch GitHub Pages 학습실](https://jhheo51-arch.github.io/salesforce-arch/crm-sql-lab/learning-room/dist/)
 
-## 문제 해결
+GitHub Pages는 master 브랜치의 정적 HTML, CSS와 JavaScript를 제공합니다. SQL은 브라우저 SQLite에서 실행됩니다. 서버 계정, API 키, 개인 기록 동기화는 사용하지 않습니다.
 
-**[GitHub Pages 학습실 열기](https://jhheo51-arch.github.io/togo-hyundai-autoever/crm-sql-lab/learning-room/dist/)**
+## 기록과 백업
 
-GitHub Pages가 master 브랜치의 파일을 제공합니다. 공개 주소이며 Codex 구독과 ChatGPT 로그인 없이 사용할 수 있습니다. 별도 서버나 API 키가 필요 없는 정적 HTML과 JavaScript이며 SQL은 브라우저에서 실행됩니다. GitHub 저장소와 Pages 설정을 유지하면 이 주소를 계속 사용할 수 있습니다. 영구적인 서비스 제공을 보장한다는 뜻은 아닙니다.
+풀이와 메모는 현재 브라우저의 저장 공간에 남습니다. GitHub나 Salesforce 계정으로 자동 전송되지 않습니다. 다른 기기로 옮기거나 보관하려면 학습실에서 JSON 백업을 내려받아 보관하고, 새 브라우저에서 가져온 뒤 코드와 메모가 있는지 확인합니다.
 
-### 기존 학습 기록 옮기기
+저장 공간을 지우거나 다른 주소를 사용할 때는 먼저 백업 파일을 만듭니다. 가져오기는 기존 기록을 덮어쓰지 않으며, 같은 문제 기록을 자동 병합하지 않습니다.
 
-1. [이전 Sites 학습실](https://crm-sql-learning-room-20261208.sooyeon-jun-0389.chatgpt.site)에서 전체 기록 백업을 눌러 JSON 파일을 내려받습니다.
-2. 새 GitHub Pages 학습실을 엽니다.
-3. 백업 가져오기에서 그 JSON 파일을 고릅니다. 이미 내용이 있는 문제는 덮어쓰지 않습니다.
-4. 문제를 열어 코드와 메모가 남아 있는지 확인합니다. 앞으로 새 주소를 즐겨찾기에 저장합니다.
+## 원본과 배포 파일
 
-Sites와 GitHub Pages처럼 호스트가 다르면 브라우저 저장 공간도 다릅니다. GitHub 서버에 개인 풀이가 자동 업로드되지는 않습니다. 기기를 옮길 때도 백업 파일을 사용합니다.
+| 경로 | 역할 |
+|---|---|
+| crm-sql-lab/learning-room/ | 수정 원본과 생성 스크립트 |
+| crm-sql-lab/learning-room/dist/ | GitHub Pages가 제공하는 정적 파일 |
+| 현재 브라우저 | 개인 풀이, 메모와 시도 기록 |
+| 내려받은 JSON | 학습 기록의 수동 백업과 이동 |
 
-### 원본과 사본
+개인 학습 기록은 소스 저장소와 배포 파일에 포함하지 않습니다.
 
-| 위치 | 역할 | 최신 여부와 반영 |
-|---|---|---|
-| GitHub crm-sql-lab/learning-room | 수정 원본과 dist | 최신 기준 원본, 커밋과 푸시로 관리 |
-| 같은 폴더의 dist | Pages가 직접 제공하는 실행 파일 | GitHub 원본과 동일, 별도 배포 사본 없음 |
-| C:/STA Track/Codex/crm-learning-room-20261208-v1 | 이전 Sites 배포용 소스 사본 | 이전 배포 전용, 기본 주소가 아님 |
-| C:/STA Track/Codex/crm-learning-room-20261208-v1.tar.gz 및 v2.tar.gz | 이전 Sites 배포 압축본 | 이전 배포 보관본, 수정 원본이 아님 |
-| 각 브라우저와 내려받은 JSON | 개인 풀이와 메모 | GitHub 및 사이트 배포에 자동 포함되지 않음 |
+## 자료 갱신
 
-Sites의 마지막 소스 커밋은 64e27442092217aaefca97f655fad7de97a7fb9c입니다. 이후 GitHub Pages 갱신이 Sites를 자동 갱신하지는 않습니다.
-
-### 교재를 바꾸고 배포하는 순서
-
-저장소 최상위 터미널에서 다음 검사를 실행합니다. 학습만 할 때는 실행할 필요 없습니다.
+저장소 루트에서 자료를 수정한 뒤 아래 명령으로 생성 자료와 회귀 검사를 실행합니다.
 
 ```powershell
 python crm-sql-lab/learning-room/build.py
@@ -43,16 +35,11 @@ node crm-sql-lab/learning-room/test-beginner.cjs
 node crm-sql-lab/learning-room/test-storage.cjs
 ```
 
-바뀐 원본과 dist를 함께 커밋하고 master에 푸시합니다. 저장소 Actions의 pages build and deployment 결과를 확인한 뒤 새 주소에서 첫 연습을 실행합니다. Pages 설정은 Settings, Pages의 master 브랜치와 저장소 루트를 사용합니다. 별도 유료 호스팅과 Codex 작업 실행은 배포 유지 조건이 아닙니다.
+원본과 dist를 함께 변경사항에 포함하고, GitHub Pages 빌드가 완료된 뒤 공개 학습실에서 첫 연습과 SQL 실행을 확인합니다. 실제 수동 실행 결과는 검증 기록에 남깁니다.
 
-## 결과 검토
+## 사용 제한
 
-### 사용 제한
-
-학습 콘텐츠와 가상 데이터는 공개입니다. 개인 풀이 기록은 브라우저에 저장하며 로그인 기반 동기화는 없습니다. SOQL과 Apex 실제 실행에는 별도 Salesforce 교육용 조직이 필요합니다. 브라우저 자료를 지우기 전에 JSON 백업을 남깁니다.
-
-### 앞으로 추진
-
-새 주소에서 첫 연습을 직접 실행하고 기존 기록이 있으면 백업을 가져옵니다. 코드, CSV와 학습기록을 내려받아 GitHub 제출 폴더에 등록합니다. 배포 파일을 변경한 뒤에는 Pages 배포 성공과 실제 SQL 실행을 다시 확인합니다.
-
-저장소 이름이 togo-hyundai-autoever로 바뀌어 GitHub Pages도 같은 이름의 경로를 사용합니다. 기존 Pages와 호스트(jhheo51-arch.github.io)가 같으므로 같은 브라우저의 학습 기록 키는 유지됩니다. 다른 기기나 Sites에서 옮길 때는 JSON 백업을 사용합니다.
+- 내용과 예시 고객은 가상입니다.
+- SOQL/Apex 과제는 Salesforce 교육 조직에서 학습자가 직접 실행합니다.
+- 진도와 풀이 기록은 브라우저에만 저장됩니다.
+- GitHub Pages 호스팅은 정적 학습 화면을 제공하며 서비스 가용성을 보장하지 않습니다.
