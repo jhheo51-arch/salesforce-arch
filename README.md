@@ -1,18 +1,31 @@
-# Salesforce CRM에서 잘못된 통과를 막는 운영 검증
+# Salesforce Arch | Salesforce 업무 프로젝트와 학습실
 
-**견적은 3판인데 발송할 이메일은 2판이라면?** 화면의 통과 표시를 믿고 발송하지 않도록, Salesforce 서버가 최신 데이터를 다시 검사하고 보류 근거를 남기게 만들었습니다. 같은 원칙을 시승 명단과 해외법인 규칙 변경에도 적용했습니다.
+**Salesforce 기능으로 업무 문제를 모델링하고, 검증 근거와 이력을 남기는 개인 프로젝트 모음입니다.** 핵심 업무 흐름 구현, 학습 자료와 공개 데모를 한 저장소에서 탐색할 수 있습니다.
 
-**[3가지 화면 직접 체험](https://jhheo51-arch.github.io/togo-hyundai-autoever/)**　|　**[시승 대조 대표 사례](salesforce/시승_대표사례_20261208_v1.md)**　|　**[실제 Salesforce 시연 캡처 10장](https://jhheo51-arch.github.io/togo-hyundai-autoever/salesforce-demo-20261208-v1/)**
+**[3가지 화면 직접 체험](https://jhheo51-arch.github.io/salesforce-arch/)**　|　**[시승 대조 대표 사례](salesforce/시승_대표사례_20261208_v1.md)**　|　**[실제 Salesforce 시연 캡처 10장](https://jhheo51-arch.github.io/salesforce-arch/salesforce-demo-20261208-v1/)**
 
 > 공개 체험은 가상 데이터로 동작하며 Salesforce에 접속하지 않습니다. 시연 캡처는 Developer Edition에서 실행한 정지 이미지입니다. 체험과 캡처는 로그인 없이 열립니다.
+
+## 저장소 지도
+
+| 경로 | 내용 | 현재 범위 |
+|---|---|---|
+| [salesforce/](salesforce/README.md) | 마케팅 발송 전 검증, 시승 명단 대조, 법인별 변경 영향 검사 | Salesforce Developer Edition의 Apex·Visualforce·객체·권한 구성을 별도 검증했습니다. 실제 발송·딜러 연동·운영 배포는 하지 않았습니다. |
+| [crm-sql-lab/](crm-sql-lab/README.md) | SQL·SOQL·Apex 교육과 브라우저 학습실 | SQL은 브라우저 SQLite에서 실행합니다. SOQL/Apex 과제는 학습자가 Developer Edition에서 직접 실행합니다. Salesforce 네이티브 LWC/Apex 학습 포털은 설계 단계입니다. |
+| index.html 및 데모 폴더 | 세 업무 흐름의 공개 미리보기 | 합성 데이터만 사용하는 정적 데모이며 Salesforce에 접속하지 않습니다. |
+| [data-recovery-review/](data-recovery-review/README.md) | 별도 데이터 복구 검토 실습 | Salesforce와 연결되지 않은 독립 실습입니다. |
+| [archive/](archive/) | 이전 설계와 당시 검증 기록 | 기록 보존용이며 현재 구현 상태를 대신하지 않습니다. |
+
+이 저장소는 한 개의 운영 제품이 아닙니다. 각 경로의 구현 방식과 검증 상태를 구분해 확인해 주세요.
+
 
 ## 운영 판단 3가지
 
 | 아이템 | 잘못 통과할 뻔한 상황과 조치 | 체험 / 구현 근거 |
 |---|---|---|
-| **1. MC 발송 사전 검증** | 이메일에 2판 옵션이 남았습니다. 번호만 3판으로 고쳐도 보류하고, 본문을 다시 만든 뒤 재검사합니다. | [화면](https://jhheo51-arch.github.io/togo-hyundai-autoever/mc-review-20261208-v1/) / [서버 검증](salesforce/MC_README.md) |
-| **2. 시승 안내 명단 대조** | 이전 예약이 CRM에 남아 있습니다. 중복 수신을 걸러내고 현재 예약만 확정합니다. | [화면](https://jhheo51-arch.github.io/togo-hyundai-autoever/test-drive-review/) / [수신 검증](salesforce/TD_INBOUND.md) |
-| **3. 법인별 변경 영향 검사** | 일본 규칙 변경이 인도네시아 일정까지 바꿉니다. 영향을 보류하고 규칙 수정 후 재검사합니다. | [화면](https://jhheo51-arch.github.io/togo-hyundai-autoever/change-impact-review/) / [서버 검증](salesforce/CI_README.md) |
+| **1. MC 발송 사전 검증** | 이메일에 2판 옵션이 남았습니다. 번호만 3판으로 고쳐도 보류하고, 본문을 다시 만든 뒤 재검사합니다. | [화면](https://jhheo51-arch.github.io/salesforce-arch/mc-review-20261208-v1/) / [서버 검증](salesforce/MC_README.md) |
+| **2. 시승 안내 명단 대조** | 이전 예약이 CRM에 남아 있습니다. 중복 수신을 걸러내고 현재 예약만 확정합니다. | [화면](https://jhheo51-arch.github.io/salesforce-arch/test-drive-review/) / [수신 검증](salesforce/TD_INBOUND.md) |
+| **3. 법인별 변경 영향 검사** | 일본 규칙 변경이 인도네시아 일정까지 바꿉니다. 영향을 보류하고 규칙 수정 후 재검사합니다. | [화면](https://jhheo51-arch.github.io/salesforce-arch/change-impact-review/) / [서버 검증](salesforce/CI_README.md) |
 
 세 화면은 **보류 사유, 다음 조치, 재검사 결과와 최초 보류 이력**을 보여줍니다. 입력이 바뀌면 이전 통과 상태는 서버에서 다시 유효성을 확인합니다.
 
@@ -49,7 +62,7 @@ Visualforce를 택한 이유는 공개 미리보기와 비슷한 화면 구조�
 
 ## 결과 검토와 사용 제한
 
-2026-12-08 Developer Edition에서 세 아이템의 보류, 수정, 서버 재검사와 최초 이력 보존을 확인했습니다. 로그인 없는 [시연 갤러리](https://jhheo51-arch.github.io/togo-hyundai-autoever/salesforce-demo-20261208-v1/)에서 캡처 10장을 열 수 있습니다. 이는 **실습 흐름의 동작 확인**이며 실제 운영자 사용성이나 회사 업무 효과를 검증한 결과는 아닙니다.
+2026-12-08 Developer Edition에서 세 아이템의 보류, 수정, 서버 재검사와 최초 이력 보존을 확인했습니다. 로그인 없는 [시연 갤러리](https://jhheo51-arch.github.io/salesforce-arch/salesforce-demo-20261208-v1/)에서 캡처 10장을 열 수 있습니다. 이는 **실습 흐름의 동작 확인**이며 실제 운영자 사용성이나 회사 업무 효과를 검증한 결과는 아닙니다.
 
 2번의 새 가상 작업에서는 확정 후 비활성 표준 Campaign 1건에 검토 완료 Contact 2명을 연결했고, 같은 확정을 다시 요청해도 CampaignMember 2건과 확정 이력 1건을 유지했습니다. Apex 자동 검사 34개가 통과했습니다. [시승 대표 사례](salesforce/시승_대표사례_20261208_v1.md)의 기존 캡처는 표준 Campaign 연결을 추가하기 전 장면이며, 새 연결은 [서버 검증 문서](salesforce/TD_INBOUND.md)에 구분해 기록했습니다.
 
