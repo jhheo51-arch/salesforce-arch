@@ -1,0 +1,47 @@
+---
+title: FSC Household와 관계 모델
+description: Financial Services Cloud에서 고객, household, 가구 구성원과 외부 관계를 구분하는 데이터 모델링 노트입니다.
+sidebar_position: 2
+---
+
+# FSC Household와 관계 모델
+
+**문서 기준일: 2026-12-17 · 학습 설계 노트**  
+Financial Services Cloud의 household 모델을 학습하기 위한 문서 기반 요약입니다. FSC 조직에서 구성하거나 조회한 실습 결과가 아닙니다.
+
+Household는 단순히 가족 연락처를 한 Account에 모으는 것과 다릅니다. 고객 개인, 가구라는 집계 단위, 구성원 사이의 관계, 외부 기관과 전문가를 구분해야 합니다.
+
+## 공식 예시의 객체 역할
+
+| 업무 개념 | Salesforce 모델 예시 | 질문 |
+|---|---|---|
+| 고객 개인 | Person Account | 회사의 사용 모델이 Individual인지 Person Account인지 확인했나? |
+| 고객의 Household | Account와 <code>Party Relationship Group</code>(type: Household) | Household 기준 합산·관계 관리가 필요한가? |
+| 고객과 Household 구성원 역할 | <code>AccountContactRelation</code> | 각 구성원이 Household Account와 맺는 역할을 어떻게 표현하나? |
+| 가족 구성원 간 관계 | <code>ContactContactRelation</code>와 Party Role Relationship | 배우자·자녀 등 관계 방향과 역할 정의가 필요한가? |
+| 변호사·재무 자문가 | Contact 및 Contact-to-Contact 관계 | 가구 구성원과 외부 관계를 혼동하지 않나? |
+| 보험사 등 관련 기관 | Business Account | 기관은 개인 Contact나 Household와 다른 조직으로 표현했나? |
+
+Salesforce의 [How Financial Services Cloud Models Groups and Relationships](https://help.salesforce.com/s/articleView?id=sf.fsc_admin_groups_and_household_example.htm&language=en_US&type=5)는 고객·가구·배우자·자녀·변호사와 보험사를 이 방식으로 예시합니다.
+
+## 모델링 전에 확인할 결정
+
+- **개인 모델:** 조직이 Individual 레코드와 Person Account 중 어떤 모델을 사용하는지 확인합니다.
+- **Household 집계:** 가구 단위 금융 잔액이나 활동을 집계하는 요구가 있는지 확인합니다. 금융 계좌(Account)와 Household를 같은 개념으로 다루지 않습니다.
+- **관계 의미:** 구성원 역할, 외부 관계 유형, 관계의 방향과 유효 기간을 정의합니다.
+- **보안 범위:** 관계가 있다는 이유로 금융 정보가 모두에게 노출되지 않도록 레코드 접근과 필드 권한을 별도로 검토합니다.
+- **제품·조직 조건:** 에디션, FSC 설정, 설치된 패키지와 현재 데이터 모델을 확인합니다. Standard Groups and Households와 FSC managed package 기능은 다를 수 있습니다.
+
+Salesforce의 [FSC 용어 안내](https://help.salesforce.com/s/articleView?id=ind.fsc_terms.htm&language=en_US&type=5)는 Household를 사람과 직접 관계된 엔터티의 그룹으로 정의하며, 금융 계좌와 구별합니다. 실제 적용 가능한 구성은 조직의 버전과 설정을 확인한 뒤 결정해야 합니다.
+
+## 합성 시나리오로 검토하기
+
+가상 고객 A와 배우자 B, 자녀 C, 외부 재무 자문가 D, 보험사 E를 두고 다음 질문을 검토할 수 있습니다.
+
+1. A, B, C 각각의 개인 레코드와 household 집계 단위는 무엇인가?
+2. Household 구성원 관계와 가족 간 관계를 어느 관계 객체에 기록할까?
+3. 자문가 D는 Household 구성원인가, 관련 Contact인가?
+4. 보험사 E의 계좌는 household 총계에 포함되는가?
+5. 구성원 관계가 바뀌었을 때 과거 관계와 접근 권한은 어떻게 보존할까?
+
+이 예시는 설계 질문일 뿐, 특정 은행·보험사 프로세스나 FSC 구현 경험을 주장하지 않습니다.
