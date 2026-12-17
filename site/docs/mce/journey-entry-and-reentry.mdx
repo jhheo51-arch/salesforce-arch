@@ -1,0 +1,69 @@
+---
+title: Journey 진입·재진입과 Entry Source 운영
+description: Entry Source 평가 방식, Contact Entry Mode, 버전 전환 시 Contact 중복 진입 위험을 업무 반복 조건과 연결합니다.
+sidebar_position: 5
+---
+
+# Journey 진입·재진입과 Entry Source 운영
+
+Journey를 설계할 때는 메시지 경로뿐 아니라 **누가 언제 몇 번 진입하는지**를 먼저 정의합니다. 잘못 선택한 진입 주기나 재진입 설정은 고객에게 중복 메시지를 보내거나, 반대로 자격이 되는 고객을 진입시키지 못할 수 있습니다.
+
+아래 내용은 Salesforce 공식 도움말을 기준으로 한 설계안이며, 실제 Journey를 만들거나 활성화한 결과는 아닙니다.
+
+## 먼저 식별자와 이벤트를 고정한다
+
+- Contact Key가 조직에서 관리하는 안정적인 고객 식별자와 일치하는지 확인합니다.
+- 한 행이 고객 한 명인지, 주문·문의 등 반복 가능한 이벤트 한 건인지 정의합니다.
+- 반복 이벤트는 고객 키만으로 덮어쓰지 않도록 이벤트의 고유 식별과 기록 방식을 정합니다.
+- Entry Source에서 Journey가 읽을 필드, 필터, 이메일·전화번호의 출처를 명시합니다.
+- Entry Data Extension과 Contact Model 속성 중 발송 시점에 어느 값을 사용할지 결정합니다.
+
+Salesforce는 Journey 전용 Event가 해당 Journey의 데이터 소스를 평가하며, Journey에 등록되지 않은 Contact는 진입하지 못할 수 있다고 설명합니다. 전송 데이터와 Contact Model 관계는 실제 환경에서 검증해야 합니다. [Salesforce: Journey-Specific Event 만들기](https://help.salesforce.com/s/articleView?id=mktg.mc_jb_create_journey_specific_entry_event.htm&language=en_US&type=5)
+
+## 반복 진입 정책을 업무 규칙으로 선택한다
+
+| Contact Entry Mode | 의미 | 예시 질문 |
+|---|---|---|
+| **No re-entry** | 한 번 진입한 Contact는 Journey가 끝난 뒤에도 재진입하지 않음 | 웰컴 메시지는 고객당 한 번만 보내야 하는가? |
+| **Re-entry at any time** | 이미 진행 중이어도 반복 진입 가능. 동시에 여러 인스턴스가 존재할 수 있음 | 매 주문마다 후속 여정을 시작해야 하고 중복 진행을 허용하는가? |
+| **Re-entry only after exiting** | 현재 Journey에 있는 동안에는 재진입하지 않으며, 종료 후 조건을 다시 만족하면 진입 가능 | 갱신이나 계절성 캠페인처럼 한 번에 하나의 여정만 허용해야 하는가? |
+
+Contact Entry Mode는 Journey 설정이며 버전 간에도 영향을 줍니다. Journey를 활성화한 뒤 일부 설정은 직접 바꾸지 못하고, 새 버전을 만들어야 할 수 있습니다. [Salesforce: Contact Entry Mode 선택](https://help.salesforce.com/s/articleView?id=mktg.mc_jb_choose_a_contact_entry_mode.htm&language=en_US&type=5) · [Salesforce: Journey Settings](https://help.salesforce.com/s/articleView?id=mc_jb_journey_settings.htm&language=en_US&type=0)
+
+## Entry Source의 평가 방식
+
+예약 반복 실행을 사용하는 Data Extension Entry Source는 매 실행에서 **새 레코드만 평가할지**, **전체 레코드를 다시 평가할지** 선택합니다.
+
+- **Evaluate new records only**는 이전 평가 뒤 추가된 행만 보려는 방식입니다. Append 방식으로 신규 행을 쌓는 흐름과 맞는지 확인합니다.
+- **Evaluate all records**는 매 주기 전체 레코드를 다시 평가하는 방식입니다. 변경·갱신 데이터를 반복적으로 재평가해야 하는지와 중복 진입 규칙을 함께 봅니다.
+- Salesforce는 필터링된 Data Extension을 새로 고칠 때 기존 레코드가 덮어써질 수 있으므로 Evaluate new records only와 조합하지 말 것을 권고합니다.
+
+처리 옵션은 Data Extension의 적재 방식과 함께 결정해야 합니다. Query Activity가 매번 Overwrite하는데 Journey는 신규 레코드만 찾도록 설정하면, 새 행이 추가된 것으로 추적되지 않을 수 있습니다. [Salesforce: Entry Source 데이터 처리 방법](https://help.salesforce.com/s/articleView?id=sf.mc_jb_manage_audience_data.htm&language=en_US&type=5)
+
+## 새 버전 활성화는 기존 Journey 접점도 점검한다
+
+새 버전을 활성화하면 기존 버전은 기본적으로 **Finishing** 상태로 전환되어 이미 진입한 Contact를 계속 처리할 수 있습니다. 기존 버전을 **Stopped**로 전환하면 진행 중 Contact가 현재 활동에서 빠져나올 수 있습니다. 또한 Re-entry at any time에서는 동일 Contact가 이전 버전과 새 버전에 동시에 있을 수 있습니다. 활성화 전에 버전별 진입 허용, 진행 중 Contact 처리, 대기 중 Send 상태를 확인합니다. [Salesforce: 새 Journey 버전 활성화 시 Contact 처리](https://help.salesforce.com/s/articleView?id=005321996&language=en_US&type=1)
+
+## 설계 검수표
+
+- [ ] 반복 진입이 필요한 업무 사건과 허용 횟수를 문장으로 정의했다.
+- [ ] Contact Key와 이벤트 키의 역할을 구분했다.
+- [ ] Entry Source 적재 방식과 평가 방식을 함께 확인했다.
+- [ ] 중복 이벤트, 기존 Contact, 동시 진행 Journey 사례를 시험 목록에 넣었다.
+- [ ] 새 버전 활성화 시 이전 Journey의 진행 중 Contact 처리 방식을 합의했다.
+- [ ] Email Address가 Entry Source와 Contact Model 중 어디서 결정되는지 확인했다.
+- [ ] Journey History와 Recent Contacts에서 진입·활동 결과를 확인할 방법을 정했다.
+
+### 검증 범위
+
+Salesforce Help 기반 설계·검토 목록입니다. Journey, Automation 또는 이메일 활동을 활성화하거나 실제 Subscriber를 처리하지 않았습니다. Entry Source·Contact Model·전송 주소 동작은 계정별 설정과 실제 합성 데이터로 확인해야 합니다.
+
+## 참고 자료
+
+- [Salesforce: Choose a Contact Entry Mode](https://help.salesforce.com/s/articleView?id=mktg.mc_jb_choose_a_contact_entry_mode.htm&language=en_US&type=5)
+- [Salesforce: Journey Settings](https://help.salesforce.com/s/articleView?id=mc_jb_journey_settings.htm&language=en_US&type=0)
+- [Salesforce: Entry Source 데이터 처리 방법](https://help.salesforce.com/s/articleView?id=sf.mc_jb_manage_audience_data.htm&language=en_US&type=5)
+- [Salesforce: Journey-Specific Event](https://help.salesforce.com/s/articleView?id=mktg.mc_jb_create_journey_specific_entry_event.htm&language=en_US&type=5)
+- [Salesforce: 새 Journey 버전 활성화 시 Contact 처리](https://help.salesforce.com/s/articleView?id=005321996&language=en_US&type=1)
+
+*문서 검토일: 2026-12-17 · 근거 수준: 공식 문서 기반 설계*
