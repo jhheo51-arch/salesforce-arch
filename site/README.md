@@ -6,6 +6,7 @@
 - Pages URL: https://jhheo51-arch.github.io/salesforce-arch/
 - Framework: Docusaurus 3.10.2
 - Brand: supplied JH monogram, navy and ivory
+- Typeface: Pretendard Variable (pinned webfont release)
 
 ## Local development
 
@@ -22,3 +23,5 @@ npm start
 - Credential IDs and certificate PDFs stay private.
 - Earned history is separate from current status.
 - Public, synthetic, planned and development-org evidence are labeled distinctly.
+- Product documentation and test scope are cited and dated in technical notes.
+- The [content guide](CONTENT-GUIDE.md) defines the article structure, evidence labels and publication checklist.
