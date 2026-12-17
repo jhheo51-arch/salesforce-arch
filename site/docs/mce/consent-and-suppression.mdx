@@ -1,0 +1,53 @@
+---
+title: 동의·구독 상태와 발송 제외 설계
+description: Publication List, Subscriber 상태, Suppression List, Exclusion List, Auto-Suppression List의 역할을 구분하고 발송 전 검토 기준을 정리합니다.
+sidebar_position: 4
+---
+
+# 동의·구독 상태와 발송 제외 설계
+
+발송 대상을 만들 때는 **캠페인 조건을 만족하는가**와 **발송해도 되는가**를 따로 판단해야 합니다. 고객이 타깃 조건에 들어간다는 사실만으로 동의·구독 상태나 제외 정책을 건너뛸 수는 없습니다.
+
+이 문서는 제품 구성의 차이를 설명하는 운영 설계 메모입니다. 조직의 동의 수집 방식, 메시지 분류, Business Unit 설정, 관련 법률과 정책은 계정 책임자가 확인해야 합니다. 실제 구독 설정이나 발송은 수행하지 않았습니다.
+
+## 서로 다른 목적의 설정
+
+| 구성 | 주된 역할 | 보통 식별 기준 / 범위 | 설계 질문 |
+|---|---|---|---|
+| **All Subscribers 상태** | 이메일 Subscriber 상태와 마스터 수준의 발송 가능 여부를 관리 | Subscriber Key; Enterprise/BU 설정과 계정 유형에 영향 | 전체 커뮤니케이션을 거부한 상태를 대상 쿼리에서 되살리고 있지 않은가? |
+| **Publication List** | 고객이 관심 있는 특정 간행물·메시지 주제를 관리 | Subscriber 구독 선호. 공개 목록은 Subscription Center에 표시 가능 | 이 발송에 해당 목록을 실제로 적용하는가? |
+| **Suppression List** | 선택한 발송에서 특정 Subscriber Key를 제외 | Subscriber Key 기준으로 발송 설정에 적용 | 대상 추출과 별개인 발송 차단 규칙을 어디에 관리하는가? |
+| **Exclusion List / Data Extension** | 특정 발송에서 제외할 레코드를 지정 | Sendable Data Extension 등 발송 설정에서 제외 | 발송 유형에서 이 제외 대상을 적용할 수 있는가? |
+| **Auto-Suppression List** | 설정된 범위에서 이메일 주소를 자동 제외 | 이메일 주소; 계정·BU·send classification 설정에 따름 | 적용 범위와 어떤 발송에 연결되는지 확인했는가? |
+
+Salesforce는 Publication List를 구독 선호 관리에, Suppression List를 특정 Subscriber를 발송에서 차단하는 기능으로 설명합니다. 이메일 Publication에 가입되어 있어도 발송 대상 Data Extension에 포함되지 않으면 발송되지 않습니다. [Salesforce: Publication List 만들기](https://help.salesforce.com/s/articleView?id=mktg.mc_es_create_publication_list.htm&language=en_US&type=5) · [Salesforce: Suppression List](https://help.salesforce.com/s/articleView?id=mktg.mc_es_suppression_lists.htm&language=en_US&type=5)
+
+Auto-Suppression List는 이메일 주소를 기준으로 제외하고, Suppression List는 Subscriber Key를 기준으로 합니다. Exclusion List는 sendable Data Extension으로 관리할 수 있지만, Salesforce 안내에 따르면 Journey Builder에서 이를 직접 선택하는 방식은 지원되지 않습니다. Journey에서는 Suppression List나 Exclusion Script 등 지원되는 구성을 확인해야 합니다. [Salesforce: Suppression과 Exclusion 목록 비교](https://help.salesforce.com/s/articleView?id=000389759&language=en_US&type=1)
+
+## 수신거부 범위는 확인 후 설명한다
+
+Marketing Cloud Engagement에는 list-level, universal, global 등 서로 다른 수신거부 범위가 있으며, 처리 범위는 계정 유형과 설정에 따라 달라질 수 있습니다. Marketing Cloud Connect를 쓰는 경우에도 CRM의 Email Opt Out 필드와 Engagement Subscriber 상태가 항상 자동 동기화된다고 가정하면 안 됩니다. 연결 방식과 사용 중인 기능별 안내를 확인하고 테스트해야 합니다. [Salesforce: Unsubscribes](https://help.salesforce.com/s/articleView?id=mktg.mc_co_unsubscribes.htm&language=en_US) · [Salesforce: Unsubscribe methods explained](https://help.salesforce.com/s/articleView?id=000383658&language=en_US&type=1)
+
+발송 대상 SQL이 Unsubscribed 또는 제외 대상을 다시 선택하지 않게 주의합니다. 구독 상태를 해제하거나 기록을 제거하는 것은 단순한 데이터 정정 작업이 아니므로, 승인된 선호 변경 절차와 감사 기록 없이 진행하지 않습니다.
+
+## 발송 전 검토 순서
+
+1. **메시지 목적과 유형**을 정하고 어떤 구독 선호가 적용되는지 연결합니다.
+2. **대상 조건**과 별개로 Subscriber 상태, 적용 Publication List, Suppression·Exclusion 규칙을 확인합니다.
+3. **적용 범위**가 BU, Enterprise, 전체 계정 중 어디인지와 해당 발송 방식이 목록을 지원하는지 확인합니다.
+4. **제외 결과**가 예상보다 크거나 작으면 발송 Job의 Tracking과 대상별 제외 설정을 대조합니다.
+5. **재발송이나 구독 복구**는 고객 의사, 정책, 승인 흐름을 확인한 뒤 별도로 검토합니다.
+
+### 검증 범위
+
+제품 문서 기반의 설계 메모입니다. Subscriber 상태 변경, 동의 취득, 목록 설정 또는 발송을 실제 계정에서 수행하지 않았습니다. 실제 적용 전에 해당 BU의 설정과 조직의 동의 정책을 대조해야 합니다.
+
+## 참고 자료
+
+- [Salesforce: Publication List 만들기](https://help.salesforce.com/s/articleView?id=mktg.mc_es_create_publication_list.htm&language=en_US&type=5)
+- [Salesforce: Suppression List](https://help.salesforce.com/s/articleView?id=mktg.mc_es_suppression_lists.htm&language=en_US&type=5)
+- [Salesforce: Auto-Suppression, Suppression, Exclusion 차이](https://help.salesforce.com/s/articleView?id=000389759&language=en_US&type=1)
+- [Salesforce: Unsubscribe methods explained](https://help.salesforce.com/s/articleView?id=000383658&language=en_US&type=1)
+- [Salesforce: Marketing Cloud Connect unsubscribe behavior](https://help.salesforce.com/s/articleView?id=mktg.mc_co_unsubscribes.htm&language=en_US)
+
+*문서 검토일: 2026-12-17 · 근거 수준: 공식 문서 기반 설계*
