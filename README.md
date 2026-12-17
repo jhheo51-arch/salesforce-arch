@@ -24,16 +24,18 @@ Salesforce CRM 캠페인 운영, 플랫폼 실습, 데이터 기반 판단을 �
 
 세 화면은 **보류 사유, 다음 조치, 재검사 결과와 최초 보류 이력**을 보여줍니다. 입력이 바뀌면 이전 통과 상태는 서버에서 다시 유효성을 확인합니다.
 
-현대오토에버의 [Salesforce 기반 CRM 시스템 개발 및 운영 직무](https://www.bzpp.co.kr/biz/businessDetailView/BR261008A00357)를 준비하며, 공식 [CRM 서비스 소개](https://www.hyundai-autoever.com/kor/business-area/dx-solutions/crm/contents.do?cntnSeq=442)의 디지털 마케팅과 시승 프로세스, 온라인과 오프라인 데이터 연계에서 문제를 골랐습니다. **이 저장소는 개인 실습이며 현대오토에버의 내부 시스템이나 운영 규칙을 재현한 것이 아닙니다.**
+이 사례는 디지털 마케팅, 고객 데이터, 예약·서비스 흐름에서 발생할 수 있는 CRM 운영 문제를 개인 실습으로 다룹니다. 공개 CRM 자료에서 문제 유형을 참고했으며 특정 회사의 내부 시스템이나 운영 규칙을 재현하지 않습니다.
 
-## 공고 요구사항과 구현 증거
+## 업무 역량과 구현 증거
 
-| 공고의 업무 | 이 저장소에서 확인할 것 |
+| 역량 | 저장소에서 확인할 근거 |
 |---|---|
-| CRM 시스템 개발 | [Visualforce 화면과 Apex 서버 판정](salesforce/force-app/main/default/). 브라우저의 통과 표시만으로 확정하지 않습니다. |
-| CRM 시스템 운영 | [시승 대표 사례](salesforce/시승_대표사례_20261208_v1.md)의 보류 사유, 수정안, 재검사와 최초 이력 보존 |
-| 고객 데이터 관리와 분석 | [표준 Contact와 예약 대조](salesforce/TD_INBOUND.md). 외부 키 중복, 늦은 버전과 추출 누락을 구분합니다. |
-| 요구사항 분석과 인터페이스 개발 | [예약 수신 계약과 재전송 검증](salesforce/TD_INBOUND.md). 실패 후 재수신해도 Contact와 예약을 중복 생성하지 않습니다. |
+| CRM 시스템 개발 | [Visualforce 화면과 Apex 서버 판정](salesforce/force-app/main/default/) 및 최신 데이터 재검사 |
+| CRM 시스템 운영 | 보류 사유, 수정안, 재검사와 최초 이력 보존을 다룬 [시승 대조 대표 사례](salesforce/시승_대표사례_20261208_v1.md) |
+| 고객 데이터 관리와 분석 | 표준 Contact와 Campaign을 이용한 명단 대조, 중복·늦은 버전·추출 누락 검토 |
+| 요구사항과 인터페이스 | [예약 수신 계약과 재전송 검증](salesforce/TD_INBOUND.md)의 요청 식별, 중복 방지와 실패 처리 |
+
+특정 채용공고의 직무 요구와 프로젝트 대응표는 [지원처별 직무 매핑 보관 문서](https://jhheo51-arch.github.io/salesforce-arch/role-fit-hyundai-autoever)로 분리했습니다.
 
 **Salesforce 제품 범위:** 2번은 표준 `Contact`를 사용하고, 확정된 가상 명단을 표준 `Campaign`과 `CampaignMember`에 검토 완료 상태로 연결합니다. 이는 Developer Edition에서 확인한 표준 CRM 객체 사용 경험입니다. 실제 Sales Cloud 운영 경력이나 Marketing Cloud 발송 경험으로 표현하지 않습니다.
 
@@ -79,3 +81,4 @@ Visualforce를 택한 이유는 공개 미리보기와 비슷한 화면 구조�
 - `site/` — 개인 사이트 소스, About·Projects·5x Certified, Marketing Cloud Engagement·Platform·FSC·Agentforce·Tableau 문서. [로컬 실행과 배포 안내](site/README.md)
 - 저장소 루트 — CRM 운영 검증 프로젝트, Salesforce 구현 근거와 실행 자료. 가상 미리보기·Developer Edition 실습·문서 기반 설계를 각각 표시합니다.
 - [GitHub Pages 사이트](https://jhheo51-arch.github.io/salesforce-arch/)는 `site/` 변경 시 자동 빌드·배포됩니다.
+- 지원처에 맞춰 만든 과거 직무 매핑은 사이트의 [보관 문서](https://jhheo51-arch.github.io/salesforce-arch/role-fit-hyundai-autoever)에 분리했습니다.
