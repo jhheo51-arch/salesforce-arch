@@ -11,6 +11,12 @@ module.exports = {
   deploymentBranch: 'gh-pages',
   onBrokenLinks: 'throw',
   i18n: { defaultLocale: 'ko', locales: ['ko'] },
+  stylesheets: [
+    {
+      href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',
+      rel: 'stylesheet',
+    },
+  ],
   presets: [
     [
       'classic',
