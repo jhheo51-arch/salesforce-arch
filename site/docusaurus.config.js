@@ -34,7 +34,7 @@ module.exports = {
         { type: 'docSidebar', sidebarId: 'salesforceSidebar', position: 'left', label: 'Salesforce Library' },
         { to: '/about', label: 'About', position: 'left' },
         { to: '/projects', label: 'Projects', position: 'left' },
-        { to: '/certifications', label: '5x Credentials', position: 'left' },
+        { to: '/certifications', label: '5x Certified', position: 'left' },
         { href: 'https://jaehyeokheo.com/', label: 'Personal site', position: 'right' },
         { href: 'https://github.com/jhheo51-arch', label: 'GitHub', position: 'right' },
       ],
@@ -45,7 +45,7 @@ module.exports = {
         { title: 'Explore', items: [
           { label: 'Salesforce Library', to: '/docs/intro' },
           { label: 'Projects', to: '/projects' },
-          { label: '5 Credentials', to: '/certifications' },
+          { label: '5x Certified', to: '/certifications' },
         ] },
         { title: 'Elsewhere', items: [
           { label: 'Personal site', href: 'https://jaehyeokheo.com/' },
