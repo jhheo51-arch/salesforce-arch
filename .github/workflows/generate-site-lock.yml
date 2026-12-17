@@ -1,0 +1,28 @@
+name: Generate Docusaurus dependency lock
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/workflows/generate-site-lock.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Resolve package dependencies
+        working-directory: site
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Export lockfile for repository update
+        working-directory: site
+        run: |
+          echo LOCKFILE_BEGIN
+          cat package-lock.json
+          echo LOCKFILE_END
