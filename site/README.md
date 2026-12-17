@@ -11,11 +11,11 @@
 
 ```bash
 cd site
-npm install
+npm ci
 npm start
 ```
 
-Build with `npm run build`. The repository workflow builds this folder and deploys its static output to GitHub Pages.
+`package-lock.json` pins the dependency tree; install with `npm ci` for local work and CI. Build with `npm run build`. The repository workflow builds this folder and deploys its static output to GitHub Pages.
 
 ## Publication principles
 
