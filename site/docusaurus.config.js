@@ -44,7 +44,7 @@ module.exports = {
         {
           href: 'https://jaehyeokheo.com/',
           label: 'Personal site',
-          html: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18"/></svg>',
+          html: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9m0-18C9.5 5.4 8 8.6 8 12s1.5 6.6 4 9"/></svg>',
           position: 'right',
           className: 'header-personal-site-link',
           'aria-label': 'Personal site',
