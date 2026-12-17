@@ -2,7 +2,7 @@
 
 Salesforce CRM 캠페인 운영, 플랫폼 실습, 데이터 기반 판단을 업무 문제와 연결해 설계·구현하고 확인 범위와 한계를 함께 기록하는 포트폴리오입니다.
 
-**[사이트 홈](https://jhheo51-arch.github.io/salesforce-arch/)**　|　**[Salesforce Library](https://jhheo51-arch.github.io/salesforce-arch/docs/intro)**　|　**[Projects](https://jhheo51-arch.github.io/salesforce-arch/projects)**　|　**[5x Credentials](https://jhheo51-arch.github.io/salesforce-arch/certifications)**
+**[사이트 홈](https://jhheo51-arch.github.io/salesforce-arch/)**　|　**[Salesforce Library](https://jhheo51-arch.github.io/salesforce-arch/docs/intro)**　|　**[Projects](https://jhheo51-arch.github.io/salesforce-arch/projects)**　|　**[5x Certified](https://jhheo51-arch.github.io/salesforce-arch/certifications)**
 
 사이트 소스와 주제별 문서는 `site/`에, 세 가지 운영 검증 프로젝트와 구현 근거는 저장소 루트에 있습니다.
 
@@ -76,6 +76,6 @@ Visualforce를 택한 이유는 공개 미리보기와 비슷한 화면 구조�
 
 ## 사이트와 저장소 구성
 
-- `site/` — 개인 사이트 소스, About·Projects·5x Credentials, Marketing Cloud Engagement·Platform·FSC·Agentforce·Tableau 문서. [로컬 실행과 배포 안내](site/README.md)
+- `site/` — 개인 사이트 소스, About·Projects·5x Certified, Marketing Cloud Engagement·Platform·FSC·Agentforce·Tableau 문서. [로컬 실행과 배포 안내](site/README.md)
 - 저장소 루트 — CRM 운영 검증 프로젝트, Salesforce 구현 근거와 실행 자료. 가상 미리보기·Developer Edition 실습·문서 기반 설계를 각각 표시합니다.
 - [GitHub Pages 사이트](https://jhheo51-arch.github.io/salesforce-arch/)는 `site/` 변경 시 자동 빌드·배포됩니다.
