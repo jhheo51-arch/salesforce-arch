@@ -32,13 +32,22 @@ Contact Entry Mode는 Journey 설정이며 버전 간에도 영향을 줍니다.
 
 ## Entry Source의 평가 방식
 
-예약 반복 실행을 사용하는 Data Extension Entry Source는 매 실행에서 **새 레코드만 평가할지**, **전체 레코드를 다시 평가할지** 선택합니다.
+예약 반복 실행을 사용하는 Data Extension Entry Source는 매 실행에서 **새 레코드만 평가할지**, **전체 레코드를 다시 평가할지** 선택합니다. 이 설정은 Query Activity의 적재 방식과 함께 검토해야 합니다.
 
-- **Evaluate new records only**는 이전 평가 뒤 추가된 행만 보려는 방식입니다. Append 방식으로 신규 행을 쌓는 흐름과 맞는지 확인합니다.
-- **Evaluate all records**는 매 주기 전체 레코드를 다시 평가하는 방식입니다. 변경·갱신 데이터를 반복적으로 재평가해야 하는지와 중복 진입 규칙을 함께 봅니다.
-- Salesforce는 필터링된 Data Extension을 새로 고칠 때 기존 레코드가 덮어써질 수 있으므로 Evaluate new records only와 조합하지 말 것을 권고합니다.
+- **Evaluate new records only**는 이전 평가 뒤 추가된 행을 평가합니다. Add and Update 흐름에서 기존 행의 필드만 갱신하면 새 레코드로 인식하지 않아 다시 평가되지 않습니다.
+- **Evaluate all records**는 각 예약 평가에서 전체 행을 평가합니다. 반복 대상이 넓어질 수 있으므로 필터와 Contact Entry Mode를 함께 검토합니다.
+- Salesforce는 필터링된 Data Extension을 새로 고칠 때 전체 행이 덮어써지므로 Evaluate new records only와 조합하지 말 것을 권고합니다.
 
-처리 옵션은 Data Extension의 적재 방식과 함께 결정해야 합니다. Query Activity가 매번 Overwrite하는데 Journey는 신규 레코드만 찾도록 설정하면, 새 행이 추가된 것으로 추적되지 않을 수 있습니다. [Salesforce: Entry Source 데이터 처리 방법](https://help.salesforce.com/s/articleView?id=sf.mc_jb_manage_audience_data.htm&language=en_US&type=5)
+**Overwrite 조합은 주의가 필요합니다.** Salesforce의 별도 도움말은 Query Activity가 Entry Data Extension을 Overwrite하면 Journey가 이전에 평가한 레코드 기록을 초기화한다고 설명합니다. 따라서 다음 예약 평가에서 현재 행 전체를 새 레코드로 처리할 수 있습니다. “Overwrite + Evaluate new records only는 새 행을 놓친다”라고 단정하는 것은 정확하지 않습니다. 오히려 재실행 주기에 따라 기존 대상이 다시 평가될 위험을 확인해야 합니다.
+
+| Query 적재 방식 | Evaluate new records only | Evaluate all records |
+|---|---|---|
+| **Overwrite** | 평가 기록이 초기화되어 다음 예약 평가에서 현재 행이 새 레코드처럼 처리될 수 있음 | 예약 평가마다 현재 전체 행 평가 |
+| **Add and Update** | 추가된 행 평가. 기존 행의 값만 바뀌면 신규 행으로 인식하지 않음 | 예약 평가마다 현재 전체 행 평가 |
+
+이는 예약 실행형 Data Extension Entry Source의 레코드 평가에 대한 설명입니다. 레코드가 평가되는 것과 실제 Journey 진입은 다릅니다. 필터, Contact Entry Mode, Contact 상태 및 Journey 버전 동작이 최종 진입 여부에 영향을 주므로 실제 계정에서 합성 데이터로 검증해야 합니다.
+
+[Salesforce: Entry Source 데이터 처리 방법](https://help.salesforce.com/s/articleView?id=sf.mc_jb_manage_audience_data.htm&language=en_US&type=5) · [Salesforce: Record Evaluation for Entry Data Extension Updates](https://help.salesforce.com/s/articleView?id=005391261&language=en_US&type=1)
 
 ## 새 버전 활성화는 기존 Journey 접점도 점검한다
 
@@ -66,4 +75,4 @@ Salesforce Help 기반 설계·검토 목록입니다. Journey, Automation 또�
 - [Salesforce: Journey-Specific Event](https://help.salesforce.com/s/articleView?id=mktg.mc_jb_create_journey_specific_entry_event.htm&language=en_US&type=5)
 - [Salesforce: 새 Journey 버전 활성화 시 Contact 처리](https://help.salesforce.com/s/articleView?id=005321996&language=en_US&type=1)
 
-*문서 검토일: 2026-12-17 · 근거 수준: 공식 문서 기반 설계*
+*문서 검토일: 2026-12-18 · 근거 수준: 공식 문서 기반 설계*
