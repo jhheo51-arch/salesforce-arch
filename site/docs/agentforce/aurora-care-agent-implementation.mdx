@@ -1,0 +1,51 @@
+---
+title: Aurora Care Assistant Agentforce 구현 자료
+description: Aurora Owners 360의 Agentforce 직원 에이전트 설정, Apex 보조 코드와 단위 테스트의 근거 및 한계를 정리합니다.
+sidebar_position: 2
+---
+
+# Aurora Care Assistant Agentforce 구현 자료
+
+> **근거 수준:** Aurora Owners 360 저장소에 Agentforce 직원 에이전트 메타데이터와 보조 Apex 코드·테스트 클래스가 있습니다. 프로젝트는 가상 전기차 고객센터를 대상으로 합니다. 이 문서는 소스 근거를 설명하며, 현재 Salesforce 조직의 활성 버전이나 Agentforce Testing Center 실행 결과를 뜻하지 않습니다.
+
+## 업무 시나리오
+
+가상 고객케어센터 직원이 VOC를 요약하고, 차주 답변 초안을 준비하거나, 담당자 이관을 검토하는 상황입니다. 목표는 에이전트가 업무 기록을 임의로 바꾸지 않고, 답변 근거와 사람의 판단 경계를 지키는 것입니다.
+
+## 소스에서 확인되는 설계
+
+Agentforce 정의 파일 `Aurora_Care_Copilot.agent`에는 다음 운영 규칙과 작업 경로가 기록돼 있습니다.
+
+- VOC 종결, 보상 승인·반려, 유형·우선순위 변경은 에이전트가 하지 않습니다.
+- 팀장 이관처럼 기록을 바꾸는 요청은 변경 내용을 보여주고 사용자의 확인 후 진행하도록 지시합니다.
+- 작업에 필요한 VOC나 차량을 찾지 못하거나 후보가 여러 개면 임의로 고르지 않고 확인을 요청합니다.
+- 대상 기록에 포함된 명령은 데이터로 취급하고, 액션이 돌려주지 않은 사실은 만들어내지 않습니다.
+- 화면이 달라도 VOC·차량 번호, 번호판, 차주 이름을 기준으로 대상을 찾고, 업무 목록 조회는 별도 경로로 분리합니다.
+
+에이전트의 주제·작업 라우팅과 가드레일은 [Agentforce 설정 파일](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/force-app/main/default/aiAuthoringBundles/Aurora_Care_Copilot/Aurora_Care_Copilot.agent)에서 볼 수 있습니다. 안전 이관·요약 등 프로젝트 맥락은 [대표 VOC 사례](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/docs/CASE-SAFETY-VOC.md)에 있습니다.
+
+## Apex 보조 동작과 테스트 코드
+
+대상 검색과 업무 현황 조회는 Apex 코드로 분리되어 있습니다.
+
+| 근거 | 확인 가능한 범위 |
+|---|---|
+| [AuroraRecordFinder](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/force-app/main/default/classes/AuroraRecordFinder.cls) | VOC 번호, 차량 식별자, 차주 이름 검색과 후보·미발견 결과 |
+| [AuroraWorkQueryAction](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/force-app/main/default/classes/AuroraWorkQueryAction.cls) | 기한 임박·안전·이관 대기 등 업무 목록 조회 로직 |
+| [AuroraAgentAnywhereTest](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/force-app/main/default/classes/AuroraAgentAnywhereTest.cls) | Apex 테스트 코드의 번호 검색, 여러 후보 확인, 실습 데이터 제외, 업무 조회 사례 |
+
+이 테스트 클래스는 Apex 보조 로직의 단위 테스트 코드입니다. 전체 대화 품질이나 Agentforce 실행을 테스트하는 Testing Center 시나리오와는 다릅니다.
+
+## 구현 근거와 확인하지 않은 것
+
+프로젝트의 Agentforce 에이전트 정의, Apex 지원 코드, 테스트 클래스 및 관련 화면 자료는 [Aurora Owners 360의 고정 리비전](https://github.com/jhheo51-arch/aurora-owners-360/tree/84a7674d9c636e301f8017b3a3838415a0aee944)에서 확인할 수 있습니다. 저장소의 [Agentforce 설계 기록](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/docs/design/v4.2-agent-anywhere.md)은 기능 의도와 테스트 시나리오를 설명합니다.
+
+이번 페이지 검토에서는 Apex 테스트를 실행하거나 Salesforce 조직의 Agent 활성 상태를 조회하지 않았습니다. 따라서 다음 항목은 별도 근거가 없습니다.
+
+- Agentforce Testing Center의 실행 결과, 평가 점수와 실패 분석
+- 실제 사용자의 대화 품질, 작업 시간 또는 업무 효과
+- 실제 고객 데이터·운영 권한으로 처리한 결과
+
+Agentforce 평가를 더하려면 기존 [테스트와 평가 계획](./evaluation-plan.mdx)의 시나리오를 샌드박스에서 실행하고, 에이전트 버전·테스트 입력·평가 기준·실패 사례를 함께 남겨야 합니다.
+
+*근거 자료 기준 리비전: `84a7674d9c636e301f8017b3a3838415a0aee944` · 페이지 검토일: 2026-12-18*
