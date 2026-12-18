@@ -1,0 +1,113 @@
+---
+title: Automation Studio 운영 설계서
+description: 데이터 적재, 대상 추출, 품질 검수, 승인과 Journey 평가를 분리하는 합성 캠페인 운영 흐름입니다.
+sidebar_position: 6
+---
+
+# Automation Studio 운영 설계서
+
+> **범위 표시:** 이 문서는 Automation Studio 구성과 실행 결과가 아닙니다. Salesforce Help를 근거로 작성한 운영 설계이며, 계정별 필드·시간대·권한·활동 로그를 확인하지 않았습니다.
+
+자동화는 쿼리를 예약하는 것으로 끝나지 않습니다. 입력이 최신인지, 대상이 예상 범위인지, 재실행이 이력을 훼손하거나 Journey 재진입을 일으키지 않는지 통제해야 합니다.
+
+## 처리 흐름
+
+```text
+승인된 입력 확보
+  → 원본/스테이징 적재
+  → SQL Query Activity로 캠페인 대상 스냅샷 생성
+  → 건수·중복·필수값·동의 제외 검수
+  → 담당자 검토 및 발송 승인
+  → 승인된 Sendable 대상과 발송 설정으로 실행
+  → Activity Log와 별도 실행 이력 확인
+```
+
+이 순서도는 설계 흐름입니다. 자동화 내부의 실패 분기, 알림, 승인 게이트가 이미 구현되어 있다는 뜻은 아닙니다. 승인과 발송 통제 방식은 조직의 권한·운영 절차에 맞춰 별도로 정하고 실제 계정에서 검증해야 합니다.
+
+## 단계별 설계
+
+### 1. 입력과 실행 경계를 고정한다
+
+- 입력 파일 또는 원본 Data Extension의 소유자, 도착 마감 시각, 예상 행 수를 기록합니다.
+- 자동화 시간대와 Journey 평가 시간을 명시하고 서로 겹치지 않게 계획합니다.
+- 처리 기준일, 시작일 포함/종료일 제외 규칙, 캠페인 ID를 실행 전에 고정합니다.
+- 원본·스테이징·미리보기·이력 Data Extension의 스키마와 보존 책임자를 정합니다.
+
+### 2. 스테이징 적재를 확인한다
+
+입력 적재 후 파일명 또는 배치 식별자, 처리 행 수, 거절 행 수, 완료 시각을 기록합니다. 수치가 없거나 이전 입력이 남아 있는 경우에는 대상 추출을 정상으로 간주하지 않습니다. 실제 실패 감지와 후속 작업 중단은 Automation Studio에서 가능한 활동·설정과 계정 권한을 확인한 다음 구성합니다.
+
+### 3. 별도 대상 스냅샷을 만든다
+
+SQL Query Activity는 필요한 열을 명시하고, 원본과 분리된 캠페인 미리보기 Data Extension에 결과를 씁니다. 단일 실행의 현재 대상 스냅샷이라면 Overwrite가 재실행 결과를 명확하게 만들 수 있습니다. 원본을 대상에 직접 지정하지 않습니다.
+
+재실행해도 보존할 접촉 이력은 스냅샷과 분리합니다. Append를 쓰는 이력 테이블에는 `CampaignId + SubscriberKey + RunId`와 같은 중복 방지 키·재처리 규칙을 먼저 설계합니다. Update는 실제 Primary Key와 행 단위 의미에 따라 갱신 대상이 달라지므로, 키와 보존 규칙을 검증하기 전에 단순히 재실행 안전하다고 가정하지 않습니다.
+
+### 4. 발송 전 검수와 승인을 둔다
+
+- 입력 건수와 대상 건수를 직전 실행 및 캠페인 예상 범위와 비교합니다.
+- SubscriberKey 중복, 빈 키, 필수 주소 누락을 확인합니다.
+- 동의 거부, 홀드아웃, 날짜 경계 및 예외 행이 기준대로 제외되는지 확인합니다.
+- 자동화 Activity Log와 Query Activity의 대상·실행 시간을 검토합니다.
+- 검수 실패 또는 입력 지연 때는 발송하지 않는 운영 승인 절차를 정합니다.
+
+Salesforce 문서에서 SQL Query Activity와 Send Email Activity는 서로 다른 Automation Studio 활동으로 설명됩니다. 이 문서는 두 활동을 한 자동화에 연결했다고 가정하지 않습니다. 사람이 승인한 뒤 실행하는 방식이든, 별도로 구성한 통제 방식이든 계정 권한과 실패 조건을 먼저 검증합니다.
+
+### 5. Sendable 관계와 발송 정책을 확인한다
+
+실제 발송에 사용하는 Data Extension은 Sendable 설정, 주소 필드 타입, Subscriber Key 관계와 발송 콘텐츠를 각각 확인합니다. 동의·구독 상태, Suppression 및 Exclusion은 대상 쿼리 하나로 대체하지 않습니다. 미리보기 결과가 정상이어도 실제 발송 전 정책·주소·콘텐츠 검수가 필요합니다.
+
+### 6. 실행 이력과 재처리를 보존한다
+
+실행마다 캠페인/배치 ID, 기준 시각, 입력 행 수, 대상 행 수, 제외 사유별 건수, 승인자, Activity 결과 및 재처리 여부를 연결합니다. 스냅샷은 최신 대상 확인용, 이력은 감사와 성과 분석용으로 역할을 나눕니다. 실제로 확보할 수 있는 로그와 추적 ID는 계정의 기능·보존 정책을 확인해 결정합니다.
+
+## Journey Entry Source와 Query Data Action 조합
+
+정기 일정형 Journey에서는 Entry Data Extension의 적재 방식과 Journey의 Contact Evaluation 설정을 함께 봐야 합니다.
+
+| Query Activity의 적재 방식 | Evaluate new records only | Evaluate all records |
+|---|---|---|
+| **Overwrite** | Salesforce는 Overwrite가 기존 평가 기록을 초기화해 다음 예약 평가 때 현재 행을 새 레코드로 처리한다고 설명합니다. 재실행 주기마다 기존 행이 다시 평가될 수 있습니다. | 다음 예약 평가에서 현재 전체 행을 평가합니다. |
+| **Add and Update** | 새로 추가된 행을 평가합니다. 기존 행의 필드만 갱신하면 새 레코드로 인식하지 않아 다시 평가되지 않습니다. | 각 예약 평가 때 현재 전체 행을 평가합니다. |
+
+위 표는 예약 실행형 Data Extension Entry Source에 관한 조합입니다. 행이 평가되거나 진입 대상 자격을 얻는 것과 실제 Journey 진입은 같지 않습니다. 필터, Contact Entry Mode, Contact 상태 및 Journey 버전 동작을 별도로 확인합니다. 특히 Overwrite 대상과 Evaluate new records only의 조합을 단순히 “신규 행을 놓친다”라고 설명하면 부정확합니다. Salesforce의 현재 도움말은 Overwrite가 평가 기록을 초기화해 현재 모든 행을 새 행처럼 처리한다고 설명하므로, 반복 실행에서 전체 대상이 다시 평가될 수 있는 위험을 검토해야 합니다.
+
+실제 설계에서는 변경을 최소화할 입력 적재 구조, 재진입 정책, 중복 메시지 통제 및 승인 절차를 함께 검증한 후 선택합니다.
+
+## 실패·재실행 시나리오
+
+| 상황 | 설계상 확인 |
+|---|---|
+| 입력 적재가 지연되거나 행 수가 비정상 | 완료 상태와 예상 범위를 확인하기 전 대상 생성·발송 승인 금지 |
+| SQL Activity 실패 | Activity Log와 대상 DE의 갱신 시각·행 수 확인. 이전 스냅샷을 새 결과로 오인하지 않음 |
+| 대상 건수가 급변 | 제외 사유별 건수, 날짜 구간, 원본 스키마 변경을 재검토 |
+| Automation 재실행 | Overwrite 스냅샷과 Append 이력의 효과를 구분하고, 같은 캠페인 접촉 중복을 확인 |
+| Journey 재평가 또는 버전 전환 | 평가 기록 초기화, Contact Entry Mode, 진행 중 Contact와 대기 메시지를 검토 |
+| 발송 결과가 불명확 | 상태가 확정되기 전에 Send 활동을 무작정 재실행하지 않고 발송 이력/Tracking을 확인 |
+
+## 계정 검증 체크리스트
+
+- [ ] 입력 대상, 폴더, 필드 타입, Primary Key, 보존 기간을 확인했다.
+- [ ] 시간대, 실행 순서, 스케줄 충돌과 예상 처리 시간대를 확인했다.
+- [ ] Query Activity의 원본·대상 DE와 Data Action을 저장 후 다시 확인했다.
+- [ ] 합성 경계·중복·제외 사례로 예상 행 수를 확인했다.
+- [ ] 실패와 부분 갱신 뒤 이전 결과와 새 결과를 구분할 수 있다.
+- [ ] Journey 평가 설정과 Contact Entry Mode를 함께 검증했다.
+- [ ] Sendable 관계, 동의·구독 상태, Suppression·Exclusion을 검증했다.
+- [ ] 승인·발송 권한, 재실행 책임자와 로그 보존 위치를 정했다.
+- [ ] 실제 발송 없이 검수할 테스트 방법과 종료 조건을 정했다.
+
+### 검증 범위
+
+이 문서는 공식 도움말을 바탕으로 한 설계안입니다. Automation Studio, SQL Query Activity, Journey 또는 Send 활동을 구성·실행하지 않았고 실제 계정의 로그·권한·중복 방지 동작도 검증하지 않았습니다. 계정 검증 체크리스트를 완료한 뒤에만 실제 동작 근거로 표현할 수 있습니다.
+
+## 참고 자료
+
+- [Salesforce: Automation Studio Activities Reference](https://help.salesforce.com/s/articleView?id=mktg.mc_as_automation_studio_activities_reference.htm&language=en_US&type=5)
+- [Salesforce: Optimize a SQL Query Activity](https://help.salesforce.com/s/articleView?id=mc_es_optimize_the_query_activity.htm&language=en_US&type=5)
+- [Salesforce: Choose How to Process Entry Source Data](https://help.salesforce.com/s/articleView?id=sf.mc_jb_manage_audience_data.htm&language=en_US&type=5)
+- [Salesforce: Record Evaluation for Entry Data Extension Updates](https://help.salesforce.com/s/articleView?id=005391261&language=en_US&type=1)
+- [Salesforce: Choose a Contact Entry Mode](https://help.salesforce.com/s/articleView?id=mktg.mc_jb_choose_a_contact_entry_mode.htm&language=en_US&type=5)
+- [Salesforce: Data Extension Properties](https://help.salesforce.com/s/articleView?id=mc_es_de_properties.htm&language=en_US&type=5)
+
+*문서 검토일: 2026-12-18 · 근거 수준: 공식 문서 기반 운영 설계*
