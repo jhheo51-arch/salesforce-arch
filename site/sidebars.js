@@ -8,9 +8,12 @@ module.exports = {
       items: [
         'mce/overview',
         'mce/audience-data-and-query-activities',
+        'mce/synthetic-audience-sql-lab',
         'mce/consent-and-suppression',
         'mce/journey-entry-and-reentry',
+        'mce/automation-studio-runbook',
         'mce/not-sent-diagnosis',
+        'tableau/campaign-lift',
       ],
     },
     { type: 'category', label: 'Salesforce Platform', link: { type: 'doc', id: 'platform/overview' }, items: ['platform/overview', 'platform/flow-fault-paths'] },
