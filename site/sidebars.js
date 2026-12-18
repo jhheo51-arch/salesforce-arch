@@ -1,6 +1,7 @@
 module.exports = {
   salesforceSidebar: [
     'intro',
+    'validation-roadmap',
     {
       type: 'category',
       label: 'Marketing Cloud Engagement',
