@@ -370,3 +370,59 @@ body { letter-spacing: -0.01em; }
     transition: none;
   }
 }
+
+
+/* Keep the three reference links visible in the compact homepage header. */
+@media (max-width: 996px) {
+  .navbar__items--right {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.05rem;
+    transform: translateY(-50%);
+    z-index: 5;
+  }
+  .navbar__items--right .navbar__item,
+  .navbar__items--right a.header-salesforce-link,
+  .navbar__items--right a.header-about-link,
+  .navbar__items--right a.header-github-link {
+    display: inline-flex !important;
+    width: auto;
+  }
+  .navbar__items--right .header-salesforce-link,
+  .navbar__items--right .header-about-link,
+  .navbar__items--right .header-github-link {
+    min-height: 2.25rem;
+    gap: 0.3rem;
+    padding: 0.38rem 0.45rem;
+    font-size: 0.76rem;
+  }
+  .navbar__items--right svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+@media (max-width: 576px) {
+  .navbar__logo,
+  .navbar__title {
+    display: none !important;
+  }
+  .navbar__items--right {
+    right: 0.25rem;
+  }
+  .navbar__items--right .header-salesforce-link,
+  .navbar__items--right .header-about-link,
+  .navbar__items--right .header-github-link {
+    gap: 0.22rem;
+    padding: 0.34rem 0.35rem;
+    font-size: 0.72rem;
+  }
+  .navbar__items--right svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+}
