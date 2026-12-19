@@ -27,24 +27,42 @@ body { letter-spacing: -0.01em; }
 .navbar { box-shadow: 0 1px 0 rgba(8, 38, 79, 0.08); }
 .navbar__title { color: var(--jh-navy); letter-spacing: -0.025em; }
 .navbar__logo { height: 2.25rem; width: 2.25rem; }
-.header-personal-site-link,
+.header-salesforce-link,
+.header-about-link,
 .header-github-link {
   display: inline-flex;
-  width: 2.5rem;
-  height: 2.5rem;
+  min-height: 2.5rem;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem;
+  gap: 0.45rem;
+  padding: 0.5rem 0.7rem;
   border-radius: 0.5rem;
   color: var(--jh-navy);
+  font-size: 0.9rem;
+  font-weight: 650;
+  white-space: nowrap;
 }
-.header-personal-site-link svg,
+.header-salesforce-link svg,
+.header-about-link svg,
 .header-github-link svg {
   display: block;
   width: 1.35rem;
   height: 1.35rem;
+  flex: 0 0 auto;
 }
-.header-personal-site-link svg {
+.header-salesforce-link {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  color: #fff;
+  background: #4b566d;
+}
+.header-salesforce-link svg { color: #55a9df; fill: currentColor; }
+.header-salesforce-link:hover {
+  color: #fff;
+  background: #39465e;
+  text-decoration: none;
+}
+.header-about-link svg {
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -52,16 +70,28 @@ body { letter-spacing: -0.01em; }
   stroke-width: 1.7;
 }
 .header-github-link svg { fill: currentColor; }
-.header-personal-site-link:hover,
+.header-about-link:hover,
 .header-github-link:hover {
   color: var(--jh-navy);
   background: rgba(8, 38, 79, 0.08);
   text-decoration: none;
 }
-.header-personal-site-link:focus-visible,
+.header-salesforce-link:focus-visible,
+.header-about-link:focus-visible,
 .header-github-link:focus-visible {
   outline: 2px solid var(--jh-blue);
   outline-offset: 2px;
+}
+@media (max-width: 996px) {
+  .header-salesforce-link,
+  .header-about-link,
+  .header-github-link {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .navbar__items--right {
+    align-items: stretch;
+  }
 }
 .footer { color: var(--jh-ivory); }
 .footer a { color: #fff8e9; }
