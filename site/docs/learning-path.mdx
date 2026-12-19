@@ -1,0 +1,113 @@
+---
+title: 공식 자료를 실무 산출물로 바꾸는 학습 경로
+description: Trailhead, Salesforce Help, 공식 영상과 합성 프로젝트를 자격별 학습 결과물로 연결합니다.
+sidebar_position: 2
+---
+
+# 공식 자료를 실무 산출물로 바꾸는 학습 경로
+
+import Link from '@docusaurus/Link';
+
+자격 시험의 주제를 외우는 데서 멈추지 않고, **공식 학습 → 제품 동작 확인 → 가상 업무 설계 → 실행 증거 기록**으로 이어가기 위한 지도입니다.
+
+> **자료의 역할:** Trailhead는 학습 순서와 개념 확인, Salesforce Help는 설정·기능의 세부 조건, 공식 영상은 화면 흐름과 맥락을 파악하는 데 씁니다. 영상의 UI나 설명이 현재 Help와 다르면 최신 Help와 조직의 실제 동작을 기준으로 다시 확인합니다.
+
+## 1회 학습을 산출물로 남기는 방식
+
+1. **시험 가이드에서 범위 선택** — 현재 자격 페이지의 exam guide와 시험 범위를 확인합니다. 페이지가 개정될 수 있으므로 예전 메모의 비율을 그대로 기준 삼지 않습니다.
+2. **Trailhead에서 개념을 학습** — 해당 단원의 학습 목표와 용어를 자기 말로 요약합니다.
+3. **Help에서 경계 조건 확인** — 권한, 데이터 입력, 재실행, 예외, 조직 설정에 따라 달라지는 조건을 확인합니다.
+4. **작은 업무 과제로 적용** — 합성 데이터와 가상 시나리오로 설계하거나, 접근 가능한 Developer Edition에서 읽기 전용 또는 안전한 테스트를 합니다.
+5. **근거 카드 작성** — 문제, 선택지, 선택 이유, 테스트 입력과 기대 결과, 실제 실행 여부, 남은 한계를 한 페이지에 기록합니다.
+
+계정 기능이 없거나 권한이 부족하면 4단계는 문서 기반 설계 또는 합성 데이터 계산으로 제한하고, **실행하지 않은 결과를 성공한 실습처럼 쓰지 않습니다.**
+
+## 자격과 주제별 경로
+
+### Marketing Cloud Engagement Administrator
+
+**공식 시작점:** [Marketing Cloud Engagement Admin 자격 준비 Trail](https://trailhead.salesforce.com/content/learn/trails/study-for-the-marketing-cloud-administrator-exam) · [Contact Management 모듈](https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-contact-management)
+
+1. 계정·Business Unit·역할과 권한, 채널 운영 및 유지 관리 범위를 먼저 훑습니다.
+2. Contact Key/Subscriber Key, sendable Data Extension, 보존과 동의 흐름을 관계도로 정리합니다.
+3. 합성 고객 데이터에서 키 중복, 동의 철회, 날짜 경계, 빈 필드, 제외 레코드를 설계합니다.
+4. 발송 전 체크리스트와 미발송 원인 조사표를 만듭니다. 실제 발송은 학습 과제에 포함하지 않습니다.
+
+**저장소 산출물:** [대상 데이터와 Query Activity](./mce/audience-data-and-query-activities.mdx), [동의와 제외](./mce/consent-and-suppression.mdx), [미발송 진단](./mce/not-sent-diagnosis.mdx).  
+**영상 보조 자료:** [Salesforce 공식 Journey Builder 데모](https://www.youtube.com/watch?v=fG4kW710cI0)는 고객 여정의 개념을 보는 용도로만 활용합니다. 오래된 영상이므로 현재 설정 경로·기능은 [최신 Salesforce Help](https://help.salesforce.com/s/articleView?id=mktg.mc_jb_choose_a_contact_entry_mode.htm&language=en_US&type=5)에서 확인합니다.
+
+### Marketing Cloud Engagement Consultant
+
+**공식 시작점:** [Marketing Cloud Engagement Consultant 준비 Trail](https://trailhead.salesforce.com/content/learn/trails/prepare-for-your-salesforce-marketing-cloud-engagement-consultant-certification) · [Marketing Cloud 데이터 모델 설계 모듈](https://trailhead.salesforce.com/content/learn/modules/marketing-cloud-data-management/design-your-mc-data-model)
+
+1. 요구사항을 캠페인 목표, 데이터 출처, 식별자, 동의, 채널, 보고 기준으로 나눕니다.
+2. CRM과 Engagement 사이의 데이터 흐름, 동기화 지연, 소유 시스템, 오류·재처리 책임을 설계합니다.
+3. Journey의 진입 사건, 재진입, 제외 조건, 버전 전환과 목표 측정 기준을 기록합니다.
+4. 설계 선택마다 운영 위험, 대안, 필요한 권한·라이선스와 인수인계 질문을 붙입니다.
+
+**저장소 산출물:** [Journey 진입·재진입 설계](./mce/journey-entry-and-reentry.mdx), [Automation Studio 운영 설계](./mce/automation-studio-runbook.mdx), [캠페인 효과 측정](./tableau/campaign-lift.mdx).
+
+### Salesforce Platform Administrator
+
+**공식 시작점:** [Platform Administrator 시험 준비 Trail](https://trailhead.salesforce.com/content/learn/trails/administrator-certification-prep) · [Flow Builder Basics](https://trailhead.salesforce.com/content/learn/modules/flow-basics)
+
+1. 시험 가이드와 세 개의 Cert Prep 모듈을 기준으로 설정, 객체, 앱, 데이터·분석, 자동화 범위를 점검합니다.
+2. 가상 상담 업무를 객체 관계와 레코드 접근 표로 표현합니다.
+3. 한 개의 Flow를 선택해 시작 조건, 진입 조건, 재실행, 오류 경로, 권한 컨텍스트와 알림을 설계합니다.
+4. 정상·경계·오류 입력에 대한 예상 결과를 적고, 실행 가능한 개발 조직에서만 검증 증거를 남깁니다.
+
+**저장소 산출물:** [Flow 장애 경로와 트랜잭션](./platform/flow-fault-paths.mdx), [Aurora VOC 개발 환경 구현 근거](./platform/aurora-voc-implementation-evidence.mdx).
+
+### Agentforce Specialist와 AIforce Foundations
+
+두 경로는 서로 다른 질문에 답합니다.
+
+- **Agentforce Specialist:** Salesforce 안의 Agentforce를 구성·관리·평가하는 역량입니다. [공식 Agentforce Specialist 자격 페이지와 준비 자료](https://trailhead.salesforce.com/en/credentials/agentforcespecialist)에서 시작하고, [Agentforce Testing Center Help](https://help.salesforce.com/s/articleView?id=005228642&language=en_US&type=1)의 지원 평가와 샌드박스 주의사항을 함께 읽습니다.
+- **AIforce Foundations:** Salesforce 데이터·작업·거버넌스를 Slack, MCP/API 등 여러 상호작용 표면에서 활용하는 기초입니다. [AIforce Foundations 자격 준비 Trail](https://trailhead.salesforce.com/content/learn/trails/prepare-for-your-salesforce-certified-aiforce-foundations-certification)과 [AIforce 시작 Trail](https://trailhead.salesforce.com/content/learn/trails/get-started-with-aiforce)을 따라갑니다.
+
+학습 과제로는 근거가 있는 질문, 정보 부족, 권한 없는 요청, 승인된 작업, 사람 이관의 다섯 상황을 만들고, 각 상황에 허용된 지식·액션과 금지 조건을 정합니다. Agentforce 평가 영상은 설정을 따라 하기보다 평가 케이스를 만드는 흐름을 참고합니다: [Salesforce Support 공식 Testing Center 영상](https://www.youtube.com/watch?v=4SHUvBwtueM).
+
+**저장소 산출물:** [에이전트 평가 계획](./agentforce/evaluation-plan.mdx), [Aurora Care Agent 구현 근거](./agentforce/aurora-care-agent-implementation.mdx). 실행한 테스트 결과가 없다면 계획과 결과를 구분해 기록합니다.
+
+### Financial Services Cloud Consultant
+
+**공식 시작점:** [FSC Consultant 준비 Trail](https://trailhead.salesforce.com/content/learn/trails/prepare-for-your-salesforce-financial-services-cloud-consultant-certification). Salesforce가 이 경로에서 FSC 기초, 데이터 모델, 고객 온보딩·관계, 보안과 설계 주제를 연결합니다.
+
+1. 고객 개인, household, 계좌, 가구 구성원, 외부 전문가를 업무 용어로 구분합니다.
+2. 관계가 금융 데이터 접근 권한을 자동으로 부여하지 않도록 공유·필드 권한 질문을 별도로 적습니다.
+3. 가상 고객 온보딩 시나리오에 데이터 요구, 자동화, 예외 경로와 감사 요구를 연결합니다.
+4. 실제 FSC 설정은 FSC 기능이 활성화된 조직에서만 확인하고, 그렇지 않으면 문서 기반 설계로 표시합니다.
+
+**저장소 산출물:** [Household와 관계 모델](./fsc/household-relationships.mdx). 보조 영상은 [Salesforce 공식 FSC 소개 영상](https://www.youtube.com/watch?v=-jcfMdX2A_I)에서 제품 맥락만 확인합니다. 2016년 영상이므로 현재 제품 기능이나 UI의 근거로 사용하지 않습니다.
+
+### Tableau Desktop Foundations
+
+자격 취득 이력은 <Link to="/certifications">5x Certified</Link>에서 확인합니다. 학습 포트폴리오에서는 도구 사용 자체보다 **질문·분모·비교 기준·해석의 한계**를 먼저 보여줍니다.
+
+1. 가상의 캠페인 결과에서 노출·발송·전환의 분석 단위를 정의합니다.
+2. 발송군과 비교군, 중복 제거, 관측 기간, 누락·제외 기준을 기록합니다.
+3. 계산된 지표와 원본 합계가 맞는지 작은 표로 교차 확인합니다.
+4. 대시보드에 성과와 함께 표본 크기·데이터 한계·다음 의사결정 질문을 표시합니다.
+
+**저장소 산출물:** [캠페인 증분 효과 분석](./tableau/campaign-lift.mdx). 결과는 실제 고객 캠페인의 성과가 아니라 측정 설계 예시입니다.
+
+## 하나의 포트폴리오 프로젝트로 묶기
+
+가상 구독 서비스의 고객 온보딩부터 사후 캠페인까지를 하나의 사례로 연결합니다.
+
+| 산출 단계 | 결과물 | 관련 주제 |
+|---|---|---|
+| 문제 정의 | 고객·상담원·마케팅 담당자의 업무와 성공 기준 | Platform Admin, FSC |
+| 데이터와 접근 | 객체 관계, 식별자, 권한 표, 동의와 보존 질문 | Platform, FSC, MCE |
+| 업무 흐름 | 상담 요청, 사람이 승인하는 작업, Journey 진입·제외 흐름 | Flow, Agentforce, MCE |
+| 검증 | 정상·중복·정보 부족·권한 거절·오류·재실행 케이스 | Agentforce, Platform, MCE |
+| 측정 | 가상 캠페인 지표, 비교 기준, 해석 한계 | Tableau |
+| 사례 공개 | 아키텍처 그림, 결정 기록, 실행 캡처 또는 미실행 범위 | 모든 주제 |
+
+이 프로젝트는 실제 금융기관·고객·Marketing Cloud 조직을 재현하지 않습니다. 합성 데이터로 업무 판단을 설명하며, 실행 가능한 기능은 해당 제품을 사용할 수 있는 테스트 조직에서만 확인합니다.
+
+## 자료를 갱신하는 기준
+
+자격 시험 가이드와 제품 화면은 바뀔 수 있습니다. 시험을 준비할 때 Trailhead 자격 페이지에서 최신 가이드와 경로를 다시 확인하고, 구현 판단은 Help 문서와 대상 조직에서 확인합니다. 영상은 흐름 이해를 돕는 보조 자료로만 쓰고 업로드 날짜와 제품 세대를 함께 고려합니다.
+
+*자료 검토일: 2026-12-19 · 근거 수준: 공식 Trailhead·Salesforce Help·Salesforce 영상 기반 학습 설계*

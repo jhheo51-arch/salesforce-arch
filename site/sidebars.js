@@ -1,6 +1,7 @@
 module.exports = {
   salesforceSidebar: [
     'intro',
+    'learning-path',
     'validation-roadmap',
     {
       type: 'category',
