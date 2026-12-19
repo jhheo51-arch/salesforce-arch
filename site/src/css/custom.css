@@ -50,18 +50,7 @@ body { letter-spacing: -0.01em; }
   height: 1.35rem;
   flex: 0 0 auto;
 }
-.header-salesforce-link {
-  padding: 0.5rem 0.9rem;
-  border-radius: 999px;
-  color: #fff;
-  background: #4b566d;
-}
 .header-salesforce-link svg { color: #55a9df; fill: currentColor; }
-.header-salesforce-link:hover {
-  color: #fff;
-  background: #39465e;
-  text-decoration: none;
-}
 .header-about-link svg {
   fill: none;
   stroke: currentColor;
@@ -70,6 +59,7 @@ body { letter-spacing: -0.01em; }
   stroke-width: 1.7;
 }
 .header-github-link svg { fill: currentColor; }
+.header-salesforce-link:hover,
 .header-about-link:hover,
 .header-github-link:hover {
   color: var(--jh-navy);
