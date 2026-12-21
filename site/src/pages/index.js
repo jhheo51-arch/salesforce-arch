@@ -9,7 +9,7 @@ export default function Home() {
       <main>
         <header className={styles.hero}>
           <div className="container">
-            <h1>고객 문제를 Salesforce 업무 흐름으로 바꾸고, 자동화와 검증으로 완성합니다.</h1>
+            <h1><span>Salesforce로 고객 문제를 풀고</span><span>자동화와 검증으로 완성합니다.</span></h1>
             <p className={styles.proofLine}>
               <span>5x Certified</span>
               <span aria-hidden="true">|</span>
