@@ -10,6 +10,13 @@ export default function Home() {
         <header className={styles.hero}>
           <div className="container">
             <h1>고객 문제를 Salesforce 업무 흐름으로 바꾸고, 자동화와 검증으로 완성합니다.</h1>
+            <p className={styles.proofLine}>
+              <span>5x Certified</span>
+              <span aria-hidden="true">|</span>
+              <span>Salesforce Developer Edition</span>
+              <span aria-hidden="true">|</span>
+              <a href="https://github.com/jhheo51-arch/aurora-owners-360/blob/main/README.md" target="_blank" rel="noopener noreferrer">Flow · Apex · LWC · Apex 테스트 82개 통과 ↗</a>
+            </p>
             <div className={styles.actions}>
               <Link className="button button--primary button--lg" to="/docs/intro">Salesforce Library</Link>
               <Link className="button button--outline button--lg" to="/projects">프로젝트 보기</Link>
