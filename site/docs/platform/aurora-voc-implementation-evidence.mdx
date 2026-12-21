@@ -1,58 +1,55 @@
 ---
-title: Aurora Owners 360 개발 환경 구현 근거
-description: 가상 전기차 고객센터의 안전 VOC 처리 흐름을 Salesforce Developer Edition에 구현하고 확인한 범위를 추적합니다.
+title: Aurora Owners 360 사례
+description: 고객센터 안전 VOC를 Salesforce 데이터와 업무 규칙으로 연결한 대표 프로젝트 사례입니다.
 sidebar_position: 3
 ---
 
-# Aurora Owners 360 개발 환경 구현 근거
+# Aurora Owners 360: 안전 VOC 처리 사례
 
-> **검증 수준:** Salesforce Developer Edition에서 구현한 학습 프로젝트입니다. 실제 회사 고객센터, 실제 고객 데이터, 운영 배포 또는 실제 사용자 성과를 뜻하지 않습니다. 아래 시험 결과는 저장소에 남아 있는 기록이며, 이 페이지 작성 중 다시 실행한 시험이 아닙니다.
+가상의 전기차 고객센터에서 안전 결함 VOC를 접수했을 때, 상담원이 차주·차량·보증 정보를 찾고 이관 여부를 따로 판단하지 않도록 설계했습니다.
 
-## 해결하려 한 업무 문제
+> **한눈에 보기:** Salesforce Developer Edition · Flow · Apex · LWC · Agentforce · Apex 테스트 82개 통과 · 코드 커버리지 91.8%
 
-가상의 전기차 고객센터에 안전 관련 VOC가 접수되었을 때 상담원이 차주·차량·보증 정보를 찾아보고, 팀장 이관 여부를 따로 판단해야 한다고 가정했습니다. 목표는 안전 VOC 저장 시 이관 조건과 처리 근거를 일관되게 기록하는 것입니다.
+## 문제와 목표
 
-가상 업무 규칙으로 **안전 결함 접수 후 2시간 응답 기한**을 설정했습니다. 이 시간은 프로젝트 시나리오의 임의 기준이며 실제 사고 대응 기준이나 업계 표준이 아닙니다.
+브레이크 경고가 켜졌다는 문의가 들어오면 상담원은 고객과 차량, 보증·정비 이력을 확인하고 안전 담당자에게 이관해야 합니다. 이 과정이 사람의 기억에만 의존하면 위험 신호를 놓치거나 다음 처리자가 늦게 정해질 수 있다고 가정했습니다.
 
-## Salesforce에서 구현한 부분
+목표는 **안전 VOC 한 건을 접수하는 순간 필요한 맥락을 연결하고, 이관 조건과 근거를 일관되게 남기는 것**이었습니다. 안전 응답 기한 2시간은 이 가상 시나리오의 설정값이며 업계 표준이나 실제 성과가 아닙니다.
 
-### 데이터와 업무 화면
+## 제가 내린 설계 판단
 
-저장소의 설계 문서는 표준 Contact와 Case에 차량, 상담 직원, 보상·조치 정보를 연결하고, VOC 처리 상태와 안전 이관 근거를 관리하도록 설명합니다. 상세 객체 관계와 필드 선택은 [공개 PRD의 데이터 모델](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/docs/PRD.md)에서 확인할 수 있습니다.
+- **안전 이관은 보증 상태와 분리했습니다.** 보증이 만료되어도 안전 결함 신호는 먼저 팀장에게 전달되어야 합니다.
+- **반복되는 판단은 저장 시 서버 규칙으로 처리했습니다.** 안전 결함, 응답 기한 초과, 팀장 도움 요청을 검사하고 필수 담당자나 이관 사유가 없으면 저장을 막습니다.
+- **데이터를 상담 흐름에 맞게 연결했습니다.** 표준 Contact·Case에 고객 차량, 상담 직원, 보상·조치와 차량 생애주기 정보를 연결해 상담원이 한 화면에서 맥락을 확인하도록 했습니다.
+- **AI와 업무 결정의 경계를 나눴습니다.** Agentforce는 요약과 답변 초안을 돕습니다. 승인, 이관 확정, VOC 종결은 Flow·Apex 규칙과 사람의 판단에 남깁니다.
 
-### Before-save Flow
+## Salesforce에서 구현한 흐름
 
-`VOC_Case_Before_Save`는 저장 시 VOC 상태와 이관 조건을 검사합니다.
+| 단계 | 구현 | 확인할 근거 |
+|---|---|---|
+| 접수와 맥락 확인 | Case에 차주·차량·VOC 정보를 연결하고 차량·보증·정비 이력을 보여 줍니다. | [프로젝트 소스](https://github.com/jhheo51-arch/aurora-owners-360/tree/84a7674d9c636e301f8017b3a3838415a0aee944/force-app/main/default) · [화면 캡처](https://github.com/jhheo51-arch/aurora-owners-360/tree/84a7674d9c636e301f8017b3a3838415a0aee944/docs/screenshots/v4.5) |
+| 안전 이관 | Before-save Flow가 안전 유형·응답 기한·팀장 정보를 확인하고 담당자, 이관 사유와 시각을 기록합니다. | [VOC_Case_Before_Save Flow](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/force-app/main/default/flows/VOC_Case_Before_Save.flow-meta.xml) |
+| 요약과 답변 준비 | Agentforce와 Prompt Templates가 상담 요약·답변 초안을 지원합니다. | [Agentforce 구현 근거](../agentforce/aurora-care-agent-implementation.mdx) |
 
-- 안전 결함, 응답 기한 초과 또는 팀장 도움 요청이면 팀장 정보를 확인합니다.
-- 이관이 필요한데 팀장이 없거나, 팀장과 상담원이 동일하거나, 도움 요청 사유가 없으면 오류로 저장을 막습니다.
-- 이관 조건이 충족되면 현재 처리자를 팀장으로 바꾸고, 상태·사유·시각을 기록합니다.
-- 안전 결함의 응답 기한이 비어 있으면 프로젝트 기준에 따라 계산합니다.
-- VOC를 종결하면 표준 Case 상태도 Closed로 맞춥니다.
+## 검증 근거
 
-[Flow 메타데이터 원본](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/force-app/main/default/flows/VOC_Case_Before_Save.flow-meta.xml)을 직접 확인할 수 있습니다.
+저장소 README에 기록된 프로젝트 시험은 **Apex 테스트 82개 통과, 코드 커버리지 91.8%**입니다. 대표 안전 VOC 사례의 기존 수용 시험에서는 다음을 확인했습니다.
 
-## 저장소에 기록된 검증
+- 안전 결함 접수 시 가상 응답 기한이 생성 후 2시간으로 계산되고 팀장 이관 사유가 기록됨 (T4)
+- 이관 대상 팀장 정보가 없으면 저장이 차단되고 Case가 생성되지 않음 (T8)
 
-대표 사례 문서에는 2026년 10월 14일 CLI로 확인한 기존 수용 시험이 기록돼 있습니다.
+시험 조건은 [대표 VOC 사례](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/docs/CASE-SAFETY-VOC.md), 버전별 설계와 수용 시험은 [PRD](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/docs/PRD.md)에서 볼 수 있습니다. 이 수치는 저장소에 남아 있는 기록이며 이번 페이지 작성 과정에서 다시 실행한 결과는 아닙니다.
 
-| 사례 | 저장소에 기록된 결과 |
-|---|---|
-| 안전 결함 VOC 접수 (T4) | 응답 기한이 생성 후 2시간으로 계산되고, 팀장 이관 사유가 기록됨 |
-| 이관 대상의 팀장 정보 누락 (T8) | 저장이 차단되고 Case 레코드가 생성되지 않음 |
+## 제 역할과 한계
 
-시험 조건과 화면 자료는 [대표 사례 기록](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/docs/CASE-SAFETY-VOC.md), [PRD 수용 시험](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/docs/PRD.md#10-수용-테스트), [VOC 화면 캡처](https://github.com/jhheo51-arch/aurora-owners-360/tree/84a7674d9c636e301f8017b3a3838415a0aee944/docs/screenshots/v4.5)에서 확인할 수 있습니다.
+업무 시나리오, 데이터 모델, 자동 이관 기준과 수용 시험 방향은 제가 설계했습니다. Salesforce 구현은 Claude Code와 협업했습니다. 제품 안의 Agentforce는 업무 요약·초안 지원으로 제한했고, 구현 보조 도구 사용과 혼동하지 않도록 구분했습니다.
 
-## 범위와 한계
+데이터와 회사는 모두 가상이며, 구현·시험 환경은 Developer Edition입니다. 실제 상담원 사용성, 운영 배포, 안전 사고 감소, 응답 시간 개선이나 고객 만족도는 검증하지 않았습니다. 따라서 테스트 통과는 기능 동작 근거이지 현업 효과의 증거가 아닙니다.
 
-- 프로젝트의 고객·차량·직원·업무 규칙은 모두 가상입니다.
-- 기록된 검증은 Developer Edition의 기능 시험입니다. 운영 조직 배포 증거나 보안·대량 처리 인증이 아닙니다.
-- 실제 상담원 사용성, 안전 사고 감소, 응답 시간 개선, 고객 만족도는 측정하지 않았습니다.
-- 같은 저장소의 **재구매 상담 연락 전 검토 보드**는 별도 브라우저 프로토타입입니다. 이 보드는 Salesforce Case·Flow와 연결되지 않으며, Developer Edition 구현과 혼동하지 않습니다.
+### 원본 근거
 
-### 이어서 보기
+- [Aurora Owners 360 README](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/README.md)
+- [대표 안전 VOC 사례와 기존 수용 시험](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/docs/CASE-SAFETY-VOC.md)
+- [설계 결정과 버전별 수용 시험](https://github.com/jhheo51-arch/aurora-owners-360/blob/84a7674d9c636e301f8017b3a3838415a0aee944/docs/PRD.md)
 
-- [Aurora Owners 360 저장소](https://github.com/jhheo51-arch/aurora-owners-360)
-- [Flow 장애 경로와 트랜잭션 설계 노트](./flow-fault-paths.mdx)
-
-*근거 자료 기준 리비전: `84a7674d9c636e301f8017b3a3838415a0aee944` · 페이지 검토일: 2026-12-18*
+*근거 자료 기준 리비전: `84a7674d9c636e301f8017b3a3838415a0aee944` · 페이지 정리일: 2026-12-21*
