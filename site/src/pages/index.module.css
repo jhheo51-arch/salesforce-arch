@@ -19,7 +19,7 @@
 }
 
 .hero h1 > span { display: block; }
- .proofLine {
+.proofLine {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -97,9 +97,6 @@
   color: #00a1e0;
   flex: 0 0 auto;
 }
-@media (max-width: 360px) {
-  .hero h1 { font-size: 1.25rem; }
-}
 @media (max-width: 480px) {
   .hero h1 { font-size: clamp(1.45rem, 5.8vw, 1.6rem); }
   .salesforceLink {
@@ -110,4 +107,7 @@
     font-size: .82rem;
   }
   .salesforceIcon { width: 1.35rem; height: 1.35rem; }
+}
+@media (max-width: 360px) {
+  .hero h1 { font-size: 1.25rem; }
 }
