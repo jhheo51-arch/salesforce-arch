@@ -17,6 +17,26 @@
   line-height: 1.12;
   letter-spacing: -.055em;
 }
+ .proofLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .85rem;
+  margin: 1.25rem 0 0;
+  color: rgba(255, 248, 233, .86);
+  font-size: clamp(.9rem, 1.35vw, 1.05rem);
+  line-height: 1.6;
+}
+.proofLine span:first-child {
+  color: #fff8e9;
+  font-weight: 700;
+}
+.proofLine a {
+  color: #fff8e9;
+  text-decoration-color: rgba(255, 248, 233, .55);
+  text-underline-offset: .2em;
+}
+.proofLine a:hover { color: #ffffff; }
 .actions {
   display: flex;
   flex-wrap: wrap;
