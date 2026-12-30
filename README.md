@@ -35,8 +35,6 @@ Salesforce CRM 캠페인 운영, 플랫폼 실습, 데이터 기반 판단을 �
 | 고객 데이터 관리와 분석 | 표준 Contact와 Campaign을 이용한 명단 대조, 중복·늦은 버전·추출 누락 검토 |
 | 요구사항과 인터페이스 | [예약 수신 계약과 재전송 검증](salesforce/TD_INBOUND.md)의 요청 식별, 중복 방지와 실패 처리 |
 
-특정 채용공고의 직무 요구와 프로젝트 대응표는 [지원처별 직무 매핑 보관 문서](https://jhheo51-arch.github.io/salesforce-arch/role-fit-hyundai-autoever)로 분리했습니다.
-
 **Salesforce 제품 범위:** 2번은 표준 `Contact`를 사용하고, 확정된 가상 명단을 표준 `Campaign`과 `CampaignMember`에 검토 완료 상태로 연결합니다. 이는 Developer Edition에서 확인한 표준 CRM 객체 사용 경험입니다. 실제 Sales Cloud 운영 경력이나 Marketing Cloud 발송 경험으로 표현하지 않습니다.
 
 ## 실제로 구현한 범위
@@ -81,4 +79,3 @@ Visualforce를 택한 이유는 공개 미리보기와 비슷한 화면 구조�
 - `site/` — 개인 사이트 소스, About·Projects·5x Certified, Marketing Cloud Engagement·Platform·FSC·Agentforce·Tableau 문서. [로컬 실행과 배포 안내](site/README.md)
 - 저장소 루트 — CRM 운영 검증 프로젝트, Salesforce 구현 근거와 실행 자료. 가상 미리보기·Developer Edition 실습·문서 기반 설계를 각각 표시합니다.
 - [GitHub Pages 사이트](https://jhheo51-arch.github.io/salesforce-arch/)는 `site/` 변경 시 자동 빌드·배포됩니다.
-- 지원처에 맞춰 만든 과거 직무 매핑은 사이트의 [보관 문서](https://jhheo51-arch.github.io/salesforce-arch/role-fit-hyundai-autoever)에 분리했습니다.
